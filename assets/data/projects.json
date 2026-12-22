@@ -2,58 +2,180 @@
     {
         "id": 1,
         "category": "mobile",
-        "title": "Lovebirds Dating App",
-        "desc": "Flutter, Node.js, MySQL — real-time messaging & push notifications.",
-        "tag": "Mobile App",
-        "image": "assets/img/work/lovebirds-dating-app.png",
-        "link": "https://github.com/malitha23/DatingAppFlutter.git",
+        "title": "CASHIVO - Personal Finance & Money Management App",
+        "desc": "A personal finance management mobile application built with Flutter and SQLite. Features real-time balance tracking, income & expense management, custom categories, monthly financial reports with interactive charts, multi-criteria search & filtering, and CSV/JSON backup & restore.",
+        "tag": "Finance, Flutter, Mobile App",
+        "image": "assets/img/work/cashivo.png",
+        "link": "https://github.com/malitha23/money-management-app.git",
         "technologies": [
-            "Frontend: Flutter, Dart",
-            "Backend: Node.js",
-            "Database: MySQL",
-            "Real-time Messaging: WebSockets",
-            "Notifications: Push Notifications"
+            "Flutter",
+            "Dart",
+            "SQLite",
+            "Provider",
+            "fl_chart",
+            "Material"
         ],
-        "github_frontend": "https://github.com/malitha23/DatingAppFlutter.git",
-        "github_backend": "https://github.com/malitha23/DatingAppFlutter-Backend.git",
-        "live_demo": ""
+        "github_frontend": "https://github.com/malitha23/money-management-app.git",
+        "github_backend": "",
+        "live_demo": "https://www.figma.com/design/nx84GYhupZZSVhF8EpPwLm",
+        "demo_video": "https://drive.google.com/file/d/11CFPkaN8ng-oq62qvQh7lxOdZedrcqTE/view?usp=sharing",
+        "demo_video_caption": "",
+        "gallery": [
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114350-20261222071616-4ddc2e.png",
+                "caption": "Screenshot 20261222 114350"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114401-20261222071616-7cdd3e.png",
+                "caption": "Screenshot 20261222 114401"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114419-20261222071616-946968.png",
+                "caption": "Screenshot 20261222 114419"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114435-20261222071616-0b8419.png",
+                "caption": "Screenshot 20261222 114435"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114445-20261222071616-74469e.png",
+                "caption": "Screenshot 20261222 114445"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114503-20261222071616-bb2450.png",
+                "caption": "Screenshot 20261222 114503"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114510-20261222071616-826e52.png",
+                "caption": "Screenshot 20261222 114510"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114524-20261222071616-3e544d.png",
+                "caption": "Screenshot 20261222 114524"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-14/screenshot-20261222-114534-20261222071616-9757a2.png",
+                "caption": "Screenshot 20261222 114534"
+            }
+        ]
     },
     {
         "id": 2,
         "category": "mobile",
-        "title": "CODY ZEA Projects Planning App",
-        "desc": "Flutter, Node.js, MySQL — task & project management with real-time notifications.",
-        "tag": "Mobile App",
-        "image": "assets/img/work/cody-zea-projects-planning-app.png",
-        "link": "https://github.com/malitha23/codyzea_main_app.git",
-        "technologies": [
-            "Frontend: Flutter, Dart",
-            "Backend: Node.js",
-            "Database: MySQL",
-            "Real-time Notifications",
-            "Task & Project Management Features"
-        ],
-        "github_frontend": "https://github.com/malitha23/codyzea_main_app.git",
+        "title": "SK CRM — Enterprise Field Sales & Service CRM",
+        "desc": "Cross-platform Enterprise Mobile CRM & Field Service app built with Flutter and Oracle NetSuite ERP. Features offline-first SQLite sync, GPS location tracking with Google Maps, dynamic checklists, ML Kit OCR card scanning, digital signatures, FCM push notifications, and real-time analytics dashboards.",
+        "tag": "Flutter, Enterprise CRM, Mobile App",
+        "image": "assets/img/work/sk-crm.png",
+        "link": "https://bitbucket.org/sk_mob_apps/crm_new_flutter_app/src/malith-updates/",
+        "technologies": [],
+        "github_frontend": "",
         "github_backend": "",
-        "live_demo": ""
+        "live_demo": "",
+        "demo_video": "https://drive.google.com/file/d/1Gqdt06-TKL9cmLSM0QDyeTp6d_Te9hHj/view?usp=sharing",
+        "demo_video_caption": "",
+        "gallery": [
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121133-20261222075046-02390c.png",
+                "caption": "Screenshot 20261222 121133"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121143-20261222075046-805a8c.png",
+                "caption": "Screenshot 20261222 121143"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121159-20261222075046-eebb84.png",
+                "caption": "Screenshot 20261222 121159"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121210-20261222075046-47ffa2.png",
+                "caption": "Screenshot 20261222 121210"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121234-20261222075046-b4a437.png",
+                "caption": "Screenshot 20261222 121234"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121243-20261222075046-b85487.png",
+                "caption": "Screenshot 20261222 121243"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121347-20261222075046-ebb1fa.png",
+                "caption": "Screenshot 20261222 121347"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121355-20261222075046-c5bef9.png",
+                "caption": "Screenshot 20261222 121355"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121405-20261222075046-0fd50d.png",
+                "caption": "Screenshot 20261222 121405"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121414-20261222075046-6d23aa.png",
+                "caption": "Screenshot 20261222 121414"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121426-20261222075046-83d148.png",
+                "caption": "Screenshot 20261222 121426"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121438-20261222075046-eb7aa4.png",
+                "caption": "Screenshot 20261222 121438"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-15/screenshot-20261222-121447-20261222075046-f4229c.png",
+                "caption": "Screenshot 20261222 121447"
+            }
+        ]
     },
     {
         "id": 3,
-        "category": "mobile",
-        "title": "CropAdvisor Mobile App",
-        "desc": "Flutter, Laravel, MySQL, Python, TensorFlow — ML-powered crop advice.",
-        "tag": "Mobile App",
-        "image": "assets/img/work/work1-1.png",
-        "link": "https://github.com/malitha23/fltter_CropAdvisor_machine_learning.git",
-        "technologies": [
-            "Frontend: Flutter, Dart",
-            "Backend: Laravel, PHP",
-            "Database: MySQL",
-            "Machine Learning: Python, TensorFlow"
-        ],
-        "github_frontend": "https://github.com/malitha23/fltter_CropAdvisor_machine_learning.git",
-        "github_backend": "https://github.com/malitha23/laravel_backend_CropAdvisor_machine_learning.git",
-        "live_demo": ""
+        "category": "webapp",
+        "title": "Hela Dahara — AI Bill & Invoice Generator",
+        "desc": "An AI-powered Invoice & Bill Generator (PWA) built for Sri Lankan businesses with Sinhala, Singlish, and English support. Users can type natural order messages into the Google Gemini AI chat to auto-fill items, quantities, prices, customer details, and dates—or customize every field manually with live receipt preview, Print/PDF, and high-res PNG export. Secured with a PHP proxy, .htaccess protection, CSRF tokens, and optional passcode lock for cPanel hosting.",
+        "tag": "Web App, AI PWA",
+        "image": "assets/img/work/hela-dahara-ai-invoice.png",
+        "link": "https://s.tourglobalhub.com",
+        "technologies": [],
+        "github_frontend": "https://github.com/malitha23/bill-generator.git",
+        "github_backend": "",
+        "live_demo": "https://s.tourglobalhub.com",
+        "demo_video": "https://drive.google.com/file/d/12jGLBBH9fhjGdLh8BAhqwyj5A25bm1sB/view?usp=sharing",
+        "demo_video_caption": "",
+        "gallery": [
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-16/screenshot-2026-12-22-124154-20261222081858-7b4f44.png",
+                "caption": "Screenshot 2026 12 22 124154"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-16/screenshot-2026-12-22-124216-20261222081858-82b25b.png",
+                "caption": "Screenshot 2026 12 22 124216"
+            }
+        ]
     },
     {
         "id": 4,
@@ -71,7 +193,10 @@
         ],
         "github_frontend": "https://github.com/malitha23/Garbage-cleaning-system.git",
         "github_backend": "https://github.com/malitha23/Garbage-cleaning-system-backend.git",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 5,
@@ -89,7 +214,10 @@
         ],
         "github_frontend": "https://github.com/malitha23/CollectionApp.git",
         "github_backend": "https://github.com/malitha23/collectionappbackend.git",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 6,
@@ -107,7 +235,10 @@
         ],
         "github_frontend": "https://github.com/cody-zea-software-solutions/aerolink.git",
         "github_backend": "https://github.com/malitha23/ShuttleEaseBackend.git",
-        "live_demo": "https://aerolinkshuttle.co.nz/"
+        "live_demo": "https://aerolinkshuttle.co.nz/",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 7,
@@ -124,7 +255,10 @@
         ],
         "github_frontend": "https://github.com/malitha23/reimbursement-Frontend.git",
         "github_backend": "https://github.com/malitha23/reimbursement-Backend.git",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 8,
@@ -141,7 +275,10 @@
         ],
         "github_frontend": "https://github.com/malitha23/Dog-Skin-Disease-Diagnosis-and-Pharmacy-Web-App/tree/199bd512149a9ca01b8cb0a68e62bf8a32530ae4/dogs_skin_disease_web_app",
         "github_backend": "https://github.com/malitha23/Dog-Skin-Disease-Diagnosis-and-Pharmacy-Web-App/tree/199bd512149a9ca01b8cb0a68e62bf8a32530ae4/dog%20_skin_disease_backend",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 9,
@@ -158,7 +295,10 @@
         ],
         "github_frontend": "",
         "github_backend": "",
-        "live_demo": "https://tourglobalhub.com/"
+        "live_demo": "https://tourglobalhub.com/",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 10,
@@ -175,7 +315,10 @@
         ],
         "github_frontend": "",
         "github_backend": "https://github.com/malitha23/InvoiceSmsLinkGenerateSystem.git",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 11,
@@ -192,7 +335,10 @@
         ],
         "github_frontend": "https://github.com/malitha23/jaffnamarriageFrontend.git",
         "github_backend": "https://github.com/malitha23/jaffnamarriageBackend.git",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 12,
@@ -209,7 +355,10 @@
         ],
         "github_frontend": "https://github.com/malitha23/Durakathanapala.lk.git",
         "github_backend": "https://github.com/malitha23/Durakathanapala.lk.git",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     },
     {
         "id": 13,
@@ -226,6 +375,123 @@
         ],
         "github_frontend": "https://github.com/malitha23/InvoiceSmsMobileApp.git",
         "github_backend": "https://github.com/malitha23/InvoiceSmsSystem.git",
-        "live_demo": ""
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
+    },
+    {
+        "id": 14,
+        "category": "mobile",
+        "title": "Lovebirds Dating App",
+        "desc": "Flutter, Node.js, MySQL — real-time messaging & push notifications.",
+        "tag": "Mobile App",
+        "image": "assets/img/work/lovebirds-dating-app.png",
+        "link": "https://github.com/malitha23/DatingAppFlutter.git",
+        "technologies": [
+            "Frontend: Flutter, Dart",
+            "Backend: Node.js",
+            "Database: MySQL",
+            "Real-time Messaging: WebSockets",
+            "Notifications: Push Notifications"
+        ],
+        "github_frontend": "https://github.com/malitha23/DatingAppFlutter.git",
+        "github_backend": "https://github.com/malitha23/DatingAppFlutter-Backend.git",
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
+    },
+    {
+        "id": 15,
+        "category": "mobile",
+        "title": "CODY ZEA Projects Planning App",
+        "desc": "Flutter, Node.js, MySQL — task & project management with real-time notifications.",
+        "tag": "Mobile App",
+        "image": "assets/img/work/cody-zea-projects-planning-app.png",
+        "link": "https://github.com/malitha23/codyzea_main_app.git",
+        "technologies": [
+            "Frontend: Flutter, Dart",
+            "Backend: Node.js",
+            "Database: MySQL",
+            "Real-time Notifications",
+            "Task & Project Management Features"
+        ],
+        "github_frontend": "https://github.com/malitha23/codyzea_main_app.git",
+        "github_backend": "",
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
+    },
+    {
+        "id": 16,
+        "category": "mobile",
+        "title": "CropAdvisor Mobile App",
+        "desc": "Flutter, Laravel, MySQL, Python, TensorFlow — ML-powered crop advice.",
+        "tag": "Mobile App",
+        "image": "assets/img/work/work1-1.png",
+        "link": "https://github.com/malitha23/fltter_CropAdvisor_machine_learning.git",
+        "technologies": [
+            "Frontend: Flutter, Dart",
+            "Backend: Laravel, PHP",
+            "Database: MySQL",
+            "Machine Learning: Python, TensorFlow"
+        ],
+        "github_frontend": "https://github.com/malitha23/fltter_CropAdvisor_machine_learning.git",
+        "github_backend": "https://github.com/malitha23/laravel_backend_CropAdvisor_machine_learning.git",
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
+    },
+    {
+        "id": 17,
+        "category": "webapp",
+        "title": "MCQHub.online — Timed Exam & Speed Training Platform",
+        "desc": "Sri Lanka's real-time timed MCQ exam & speed training platform for Grade 5 Scholarship, O/L, and A/L students. Features per-question countdown timers, Google Gemini AI past-paper question extraction & Sinhala/English explanations, WhatsApp OTP login & automated parent result alerts (Baileys), detailed analytics, and a zero-downtime 2-instance Docker + Nginx load-balanced cluster with GitHub Actions CI/CD.",
+        "tag": "Web App, AI, Next.js",
+        "image": "assets/img/work/mcqhub-online.png",
+        "link": "https://mcqhub.online",
+        "technologies": [],
+        "github_frontend": "https://github.com/malitha23/mcqhub-platform.git",
+        "github_backend": "https://github.com/malitha23/mcqhub-platform.git",
+        "live_demo": "https://mcqhub.online",
+        "demo_video": "",
+        "demo_video_caption": "",
+        "gallery": [
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130137-20261222083648-08182a.png",
+                "caption": "Screenshot 2026 12 22 130137"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130147-20261222083648-13f455.png",
+                "caption": "Screenshot 2026 12 22 130147"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130208-20261222083648-c7d987.png",
+                "caption": "Screenshot 2026 12 22 130208"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130231-20261222083648-d6ec93.png",
+                "caption": "Screenshot 2026 12 22 130231"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130411-20261222083648-3ffac9.png",
+                "caption": "Screenshot 2026 12 22 130411"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130429-20261222083648-2c9a9d.png",
+                "caption": "Screenshot 2026 12 22 130429"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130442-20261222083648-3d34cf.png",
+                "caption": "Screenshot 2026 12 22 130442"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130451-20261222083648-3efa13.png",
+                "caption": "Screenshot 2026 12 22 130451"
+            }
+        ]
     }
 ]

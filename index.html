@@ -86,6 +86,83 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
+  <!-- ===== PROJECT GALLERY MODAL ===== -->
+  <div class="gallery-modal-overlay" id="projectGalleryModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="galleryProjectTitle">
+    <div class="gallery-modal">
+      <div class="gallery-modal-header">
+        <div class="gallery-header-title">
+          <span class="gallery-tag" id="galleryProjectTag">Project</span>
+          <h3 id="galleryProjectTitle">Project Screens</h3>
+        </div>
+        <div class="gallery-header-controls">
+          <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+          <button type="button" class="gallery-icon-btn" id="galleryZoomBtn" title="Fullscreen view"
+            aria-label="Fullscreen view">
+            <i class="fas fa-expand"></i>
+          </button>
+          <button type="button" class="gallery-icon-btn close" id="closeGalleryModal" title="Close gallery"
+            aria-label="Close gallery">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-stage" id="galleryStage">
+        <button type="button" class="gallery-nav-btn prev" id="galleryPrev" aria-label="Previous screen">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="gallery-image-wrap" id="galleryImageWrap">
+          <img id="galleryMainImage" src="" alt="Project screen preview" />
+          <div class="gallery-video-wrap hidden" id="galleryVideoWrap">
+            <iframe id="galleryVideoIframe" class="hidden" src="" title="Project Demo Video"
+              allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <video id="galleryVideoPlayer" class="hidden" controls playsinline preload="metadata"></video>
+            <a id="galleryVideoExternal" class="gallery-video-open-link hidden" href="#" target="_blank"
+              rel="noopener noreferrer">
+              <i class="fas fa-external-link-alt"></i> Open Video in New Tab
+            </a>
+          </div>
+          <div class="gallery-caption" id="galleryCaption"></div>
+        </div>
+        <button type="button" class="gallery-nav-btn next" id="galleryNext" aria-label="Next screen">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+
+      <div class="gallery-details">
+        <p class="gallery-desc" id="galleryProjectDesc"></p>
+        <div class="gallery-tech-list" id="galleryProjectTech"></div>
+        <div class="gallery-footer-actions">
+          <div class="gallery-links" id="galleryProjectLinks"></div>
+          <button type="button" class="gallery-review-btn" id="galleryReviewBtn">
+            <i class="fas fa-star"></i> Write Review
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FULLSCREEN IMAGE LIGHTBOX ===== -->
+  <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+    <button type="button" class="gallery-lightbox-close" id="closeGalleryLightbox" aria-label="Close fullscreen">
+      <i class="fas fa-times"></i>
+    </button>
+    <button type="button" class="gallery-nav-btn prev" id="lightboxPrev" aria-label="Previous screen">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <div class="gallery-lightbox-body">
+      <img id="lightboxImage" src="" alt="Fullscreen screen preview" />
+      <div class="gallery-lightbox-caption" id="lightboxCaption"></div>
+    </div>
+    <button type="button" class="gallery-nav-btn next" id="lightboxNext" aria-label="Next screen">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
   <!-- ===== REVIEW MODAL ===== -->
   <div class="modal-overlay" id="reviewModal">
     <div class="modal">

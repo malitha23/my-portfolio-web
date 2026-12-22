@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin · Manage Projects</title>
-    
+    <title>Admin · Manage Projects &amp; Gallery Screens</title>
+
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    
+
     <style>
         /* ===== ADMIN STYLES ===== */
         * {
@@ -28,22 +28,23 @@
             --danger: #EF4444;
             --warning: #F59E0B;
             --bg: #0B0F1A;
+            --bg-elevated: #121728;
             --bg-card: rgba(255, 255, 255, 0.04);
             --bg-card-hover: rgba(255, 255, 255, 0.08);
-            --border-color: rgba(255, 255, 255, 0.06);
+            --border-color: rgba(255, 255, 255, 0.08);
             --text-primary: #F1F5F9;
             --text-secondary: #94A3B8;
             --text-muted: #64748B;
             --shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.8);
             --radius: 16px;
-            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body {
             font-family: 'Space Grotesk', sans-serif;
             background: var(--bg);
             color: var(--text-primary);
-            line-height: 1.7;
+            line-height: 1.6;
             padding: 24px;
             min-height: 100vh;
         }
@@ -57,9 +58,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 0 30px;
+            padding: 16px 0 28px;
             border-bottom: 1px solid var(--border-color);
-            margin-bottom: 30px;
+            margin-bottom: 24px;
             flex-wrap: wrap;
             gap: 16px;
         }
@@ -78,7 +79,7 @@
 
         .admin-header .actions {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
@@ -86,7 +87,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 22px;
+            padding: 10px 20px;
             border-radius: 100px;
             font-weight: 600;
             font-size: 14px;
@@ -95,6 +96,12 @@
             transition: var(--transition);
             font-family: inherit;
             text-decoration: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none !important;
         }
 
         .btn-primary {
@@ -123,9 +130,14 @@
             color: #fff;
         }
 
-        .btn-danger:hover {
+        .btn-warning {
+            background: var(--warning);
+            color: #fff;
+        }
+
+        .btn-warning:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(239, 68, 68, 0.4);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
         }
 
         .btn-outline {
@@ -145,42 +157,7 @@
             font-size: 12px;
         }
 
-        .btn-warning {
-            background: var(--warning);
-            color: #fff;
-        }
-
-        .btn-warning:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 20px 24px;
-            text-align: center;
-        }
-
-        .stat-card .number {
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--primary-light);
-        }
-
-        .stat-card .label {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
+        /* File Status */
         .file-status {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -197,34 +174,64 @@
         .file-status .info {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             color: var(--text-secondary);
             font-size: 14px;
         }
 
-        .file-status .info .status-dot {
+        .status-dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
             display: inline-block;
+            flex-shrink: 0;
         }
 
-        .file-status .info .status-dot.loaded { background: var(--success); }
-        .file-status .info .status-dot.not-loaded { background: var(--warning); }
-        .file-status .info .status-dot.error { background: var(--danger); }
+        .status-dot.loaded { background: var(--success); box-shadow: 0 0 10px rgba(34, 197, 94, 0.6); }
+        .status-dot.not-loaded { background: var(--warning); }
+        .status-dot.error { background: var(--danger); }
 
-        .form-card {
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius);
-            padding: 24px 28px;
-            margin-bottom: 30px;
+            padding: 18px 20px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--bg-elevated);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            border-radius: var(--radius);
+            padding: 26px 28px;
+            margin-bottom: 28px;
             display: none;
+            box-shadow: var(--shadow);
         }
 
         .form-card.active {
             display: block;
-            animation: fadeIn 0.3s ease;
+            animation: fadeIn 0.25s ease;
         }
 
         @keyframes fadeIn {
@@ -232,10 +239,18 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .form-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
         .form-card h3 {
             font-size: 20px;
             font-weight: 600;
-            margin-bottom: 16px;
         }
 
         .form-grid {
@@ -247,7 +262,7 @@
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
         }
 
         .form-group.full {
@@ -283,20 +298,281 @@
 
         .form-group textarea {
             resize: vertical;
-            min-height: 60px;
+            min-height: 70px;
         }
 
         .form-group select option {
             background: var(--bg);
         }
 
-        .form-actions {
+        /* Main Image Uploader Row */
+        .main-image-row {
             display: flex;
             gap: 12px;
-            margin-top: 16px;
-            grid-column: 1 / -1;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
+        .main-image-row input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .main-image-preview {
+            width: 84px;
+            height: 54px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .main-image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Gallery Screens Manager */
+        .gallery-manager-box {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .gallery-manager-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .gallery-manager-top h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gallery-manager-top h4 i {
+            color: var(--primary-light);
+        }
+
+        .gallery-dropzone {
+            border: 2px dashed rgba(167, 139, 250, 0.35);
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            background: rgba(124, 58, 237, 0.05);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-dropzone:hover,
+        .gallery-dropzone.dragover {
+            border-color: var(--primary-light);
+            background: rgba(124, 58, 237, 0.14);
+            transform: translateY(-1px);
+        }
+
+        .gallery-dropzone i {
+            font-size: 30px;
+            color: var(--primary-light);
+            margin-bottom: 8px;
+        }
+
+        .gallery-dropzone p {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .gallery-dropzone small {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .gallery-manual-add {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-manual-add input {
+            flex: 1;
+            min-width: 180px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .gallery-manual-add input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .gallery-admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .gallery-empty-hint {
+            text-align: center;
+            padding: 18px;
+            color: var(--text-muted);
+            font-size: 13px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .gallery-screen-card {
+            background: var(--bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .gallery-screen-card:hover {
+            border-color: rgba(167, 139, 250, 0.45);
+        }
+
+        .gallery-screen-thumb {
+            position: relative;
+            height: 135px;
+            background: #060911;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-screen-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .screen-order-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(11, 15, 26, 0.85);
+            color: var(--primary-light);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 100px;
+        }
+
+        .screen-remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(239, 68, 68, 0.85);
+            color: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .screen-remove-btn:hover {
+            background: #DC2626;
+            transform: scale(1.1);
+        }
+
+        .gallery-screen-meta {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gallery-screen-meta input {
+            width: 100%;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-family: inherit;
+        }
+
+        .gallery-screen-meta .screen-path {
+            font-size: 10px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .gallery-screen-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .screen-mini-btn {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 11px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .screen-mini-btn:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            color: #fff;
+            background: rgba(124, 58, 237, 0.15);
+        }
+
+        .screen-mini-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* Tech Tags */
         .tech-tags {
             display: flex;
             flex-wrap: wrap;
@@ -307,20 +583,19 @@
         .tech-tag {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            background: rgba(124, 58, 237, 0.12);
+            gap: 6px;
+            background: rgba(124, 58, 237, 0.14);
             color: var(--primary-light);
-            padding: 2px 10px;
+            padding: 3px 11px;
             border-radius: 100px;
-            font-size: 11px;
-            border: 1px solid rgba(124, 58, 237, 0.15);
+            font-size: 12px;
+            border: 1px solid rgba(124, 58, 237, 0.22);
         }
 
         .tech-tag .remove-tech {
             cursor: pointer;
-            font-size: 10px;
+            font-size: 12px;
             color: var(--text-muted);
-            transition: var(--transition);
         }
 
         .tech-tag .remove-tech:hover {
@@ -329,13 +604,13 @@
 
         .add-tech-input {
             display: flex;
-            gap: 6px;
-            margin-top: 4px;
+            gap: 8px;
+            margin-top: 6px;
         }
 
         .add-tech-input input {
             flex: 1;
-            padding: 6px 12px;
+            padding: 8px 12px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
             background: var(--bg);
@@ -345,26 +620,77 @@
             outline: none;
         }
 
-        .add-tech-input input:focus {
-            border-color: var(--primary-light);
-        }
-
         .add-tech-input button {
-            padding: 6px 14px;
+            padding: 8px 16px;
             border-radius: 8px;
             border: none;
             background: var(--primary);
             color: #fff;
-            font-size: 12px;
+            font-size: 13px;
+            font-weight: 600;
             cursor: pointer;
-            transition: var(--transition);
             font-family: inherit;
         }
 
-        .add-tech-input button:hover {
-            background: var(--primary-dark);
+        .link-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
+        .link-group .form-group {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            grid-column: 1 / -1;
+        }
+
+        /* Filter Pills for Table */
+        .admin-filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-pill {
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary-light);
+            color: var(--text-primary);
+        }
+
+        .filter-pill.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        /* Table */
         .table-container {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -385,7 +711,7 @@
 
         th {
             text-align: left;
-            padding: 14px 18px;
+            padding: 14px 16px;
             font-weight: 600;
             color: var(--text-secondary);
             border-bottom: 1px solid var(--border-color);
@@ -393,7 +719,7 @@
         }
 
         td {
-            padding: 12px 18px;
+            padding: 12px 16px;
             border-bottom: 1px solid var(--border-color);
             color: var(--text-secondary);
             vertical-align: middle;
@@ -403,50 +729,205 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
-        td .title-cell {
+        .project-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-thumb-mini {
+            width: 56px;
+            height: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            background: var(--bg);
+            flex-shrink: 0;
+        }
+
+        .title-cell {
             color: var(--text-primary);
             font-weight: 500;
         }
 
-        td .category-badge {
+        .category-badge {
             display: inline-block;
-            padding: 2px 12px;
+            padding: 3px 12px;
             border-radius: 100px;
             font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
         }
 
-        .category-badge.mobile { background: rgba(124, 58, 237, 0.15); color: var(--primary-light); }
-        .category-badge.webapp { background: rgba(34, 197, 94, 0.15); color: var(--success); }
-        .category-badge.website { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
-        .category-badge.desktop { background: rgba(244, 114, 182, 0.15); color: var(--secondary); }
+        .category-badge.mobile { background: rgba(124, 58, 237, 0.16); color: var(--primary-light); }
+        .category-badge.webapp { background: rgba(34, 197, 94, 0.16); color: var(--success); }
+        .category-badge.website { background: rgba(245, 158, 11, 0.16); color: var(--warning); }
+        .category-badge.desktop { background: rgba(244, 114, 182, 0.16); color: var(--secondary); }
 
-        td .tech-list {
+        .screens-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .screens-badge.has-screens {
+            background: rgba(124, 58, 237, 0.16);
+            color: var(--primary-light);
+            border-color: rgba(124, 58, 237, 0.3);
+        }
+
+        .screens-badge.empty {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            border-color: var(--border-color);
+        }
+
+        .screens-badge:hover {
+            border-color: var(--primary-light);
+            color: #fff;
+            background: rgba(124, 58, 237, 0.3);
+        }
+
+        .video-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6EE7B7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .video-badge-pill:hover {
+            background: rgba(16, 185, 129, 0.32);
+            color: #fff;
+        }
+
+        .video-manager-box {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.22);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .video-manager-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .video-manager-top h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .video-manager-top h4 i {
+            color: #34D399;
+        }
+
+        .video-provider-chip {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 100px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6EE7B7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .video-input-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .video-input-row input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .gallery-screen-thumb.is-video-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(124, 58, 237, 0.2));
+            flex-direction: column;
+            gap: 6px;
+            color: #fff;
+        }
+
+        .gallery-screen-thumb.is-video-card .video-play-icon {
+            font-size: 34px;
+            color: #6EE7B7;
+        }
+
+        .gallery-screen-thumb.is-video-card .video-provider-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 100px;
+            background: rgba(11, 15, 26, 0.78);
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            color: #A7F3D0;
+        }
+
+        .admin-preview-video-frame {
+            width: min(860px, 88vw);
+            height: min(500px, 68vh);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            background: #000;
+            box-shadow: var(--shadow);
+        }
+
+        .hidden-el {
+            display: none !important;
+        }
+
+        .tech-list {
             display: flex;
             flex-wrap: wrap;
             gap: 4px;
-            max-width: 250px;
+            max-width: 240px;
         }
 
-        td .tech-list span {
-            font-size: 10px;
+        .tech-list span {
+            font-size: 11px;
             background: rgba(255, 255, 255, 0.04);
-            padding: 1px 8px;
+            padding: 2px 8px;
             border-radius: 100px;
             color: var(--text-secondary);
             border: 1px solid var(--border-color);
             white-space: nowrap;
         }
 
-        td .action-btns {
+        .action-btns {
             display: flex;
             gap: 6px;
         }
 
         .btn-icon {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
             background: transparent;
@@ -461,6 +942,12 @@
         .btn-icon:hover {
             border-color: var(--primary-light);
             color: var(--text-primary);
+            background: rgba(124, 58, 237, 0.12);
+        }
+
+        .btn-icon.gallery:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-light);
         }
 
         .btn-icon.edit:hover {
@@ -473,24 +960,67 @@
             color: var(--danger);
         }
 
+        /* Quick Preview Lightbox in Admin */
+        .admin-preview-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 16, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .admin-preview-overlay.active {
+            display: flex;
+        }
+
+        .admin-preview-box {
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-preview-box img {
+            max-width: 85vw;
+            max-height: 78vh;
+            object-fit: contain;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow);
+        }
+
+        .admin-preview-box p {
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        /* Toast */
         .toast {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            padding: 16px 24px;
-            border-radius: var(--radius);
-            background: var(--bg-card);
+            bottom: 26px;
+            right: 26px;
+            padding: 14px 22px;
+            border-radius: 14px;
+            background: #141A2C;
             border: 1px solid var(--border-color);
-            backdrop-filter: blur(20px);
             box-shadow: var(--shadow);
             color: var(--text-primary);
             font-size: 14px;
             font-weight: 500;
             transform: translateY(100px);
             opacity: 0;
-            transition: all 0.4s ease;
-            z-index: 1000;
-            max-width: 400px;
+            transition: all 0.35s ease;
+            z-index: 3000;
+            max-width: 420px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .toast.show {
@@ -502,52 +1032,12 @@
         .toast.error { border-color: var(--danger); }
         .toast.warning { border-color: var(--warning); }
 
-        .toast .toast-icon {
-            margin-right: 10px;
-        }
-
-        .link-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .link-group .form-group {
-            flex: 1;
-            min-width: 120px;
-        }
-
         @media (max-width: 768px) {
+            body { padding: 14px; }
             .form-grid { grid-template-columns: 1fr; }
-            .admin-header {
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-            }
+            .admin-header { flex-direction: column; align-items: stretch; text-align: center; }
             .admin-header .actions { justify-content: center; }
             .stats-grid { grid-template-columns: 1fr 1fr; }
-            table { font-size: 12px; }
-            th, td { padding: 10px 12px; }
-        }
-
-        @media (max-width: 480px) {
-            .stats-grid { grid-template-columns: 1fr; }
-            .admin-header h1 { font-size: 22px; }
-            .btn { font-size: 12px; padding: 8px 16px; }
-            .file-status { flex-direction: column; align-items: stretch; text-align: center; }
-            .link-group { flex-direction: column; }
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 10px;
         }
     </style>
 </head>
@@ -557,35 +1047,33 @@
         <!-- Header -->
         <header class="admin-header">
             <div>
-                <h1>📂 <span class="highlight">Project Manager</span></h1>
-                <p style="color:var(--text-muted);font-size:14px;">Direct JSON file editor</p>
+                <h1><span class="highlight">Project &amp; Gallery Manager</span></h1>
+                <p style="color:var(--text-muted);font-size:14px;">Manage featured projects, main card images, and multi-screen project galleries</p>
             </div>
             <div class="actions">
-                <a href="../index.html" class="btn btn-outline" target="_blank">
+                <a href="../index.html#portfolio" class="btn btn-outline" target="_blank">
                     <i class="fas fa-eye"></i> View Portfolio
                 </a>
-                <button class="btn btn-primary" onclick="showAddForm()">
+                <button type="button" class="btn btn-primary" onclick="showAddForm()">
                     <i class="fas fa-plus"></i> Add Project
                 </button>
-                <button class="btn btn-success" onclick="saveToFile()">
-                    <i class="fas fa-save"></i> Save to File
+                <button type="button" class="btn btn-success" onclick="saveProjects()" id="saveAllBtn">
+                    <i class="fas fa-save"></i> Save Changes
                 </button>
-                <button class="btn btn-warning" onclick="loadFromFile()">
-                    <i class="fas fa-folder-open"></i> Load File
+                <button type="button" class="btn btn-warning" onclick="loadFromFile()" id="loadFileBtn">
+                    <i class="fas fa-folder-open"></i> Load JSON File
                 </button>
             </div>
         </header>
 
-        <!-- File Status -->
+        <!-- File / Server Status -->
         <div class="file-status">
             <div class="info">
                 <span class="status-dot not-loaded" id="statusDot"></span>
-                <span id="fileStatusText">📄 No file loaded</span>
+                <span id="fileStatusText">Checking local server connection...</span>
             </div>
-            <div>
-                <span style="color:var(--text-muted);font-size:12px;">
-                    <i class="fas fa-info-circle"></i> Load a JSON file to edit
-                </span>
+            <div id="modeHint" style="color:var(--text-muted);font-size:12px;">
+                <i class="fas fa-info-circle"></i> Open via XAMPP (localhost) for automatic file uploads &amp; direct saving
             </div>
         </div>
 
@@ -607,15 +1095,29 @@
                 <div class="number" id="websiteCount">0</div>
                 <div class="label">Websites</div>
             </div>
+            <div class="stat-card">
+                <div class="number" id="desktopCount">0</div>
+                <div class="label">Desktop Apps</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="totalScreensCount">0</div>
+                <div class="label">Gallery Screens</div>
+            </div>
         </div>
 
-        <!-- Form -->
+        <!-- Add / Edit Form -->
         <div class="form-card" id="formCard">
-            <h3 id="formTitle">Add New Project</h3>
+            <div class="form-card-header">
+                <h3 id="formTitle">Add New Project</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="cancelForm()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+
             <form id="projectForm">
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="projectId">ID (auto)</label>
+                        <label for="projectId">Project ID (auto)</label>
                         <input type="number" id="projectId" readonly />
                     </div>
                     <div class="form-group">
@@ -628,7 +1130,7 @@
                         </select>
                     </div>
                     <div class="form-group full">
-                        <label for="projectTitle">Title *</label>
+                        <label for="projectTitle">Project Title *</label>
                         <input type="text" id="projectTitle" placeholder="Project Name" required />
                     </div>
                     <div class="form-group full">
@@ -636,16 +1138,95 @@
                         <textarea id="projectDesc" placeholder="Brief description of the project" required></textarea>
                     </div>
                     <div class="form-group">
-                        <label for="projectTag">Tag *</label>
+                        <label for="projectTag">Badge Tag *</label>
                         <input type="text" id="projectTag" placeholder="e.g., Mobile App, Web App" required />
                     </div>
                     <div class="form-group">
-                        <label for="projectImage">Image Path *</label>
-                        <input type="text" id="projectImage" placeholder="assets/img/work/project.png" required />
-                    </div>
-                    <div class="form-group full">
                         <label for="projectLink">Main Project Link *</label>
                         <input type="url" id="projectLink" placeholder="https://github.com/username/repo" required />
+                    </div>
+
+                    <!-- Main Card Image with Upload -->
+                    <div class="form-group full">
+                        <label for="projectImage">Main Card Image *</label>
+                        <div class="main-image-row">
+                            <div class="main-image-preview" id="mainImagePreview">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <input type="text" id="projectImage" placeholder="assets/img/work/project.png" required oninput="updateMainImagePreview()" />
+                            <input type="file" id="mainImageFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none;" onchange="handleMainImageUpload(event)" />
+                            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('mainImageFileInput').click()" id="uploadMainBtn">
+                                <i class="fas fa-upload"></i> Upload Main Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Screen Recording / Demo Video Link -->
+                    <div class="form-group full" id="demoVideoSection">
+                        <div class="video-manager-box">
+                            <div class="video-manager-top">
+                                <h4>
+                                    <i class="fas fa-video"></i>
+                                    Screen Recording / Demo Video
+                                    <span id="demoVideoProviderChip" class="video-provider-chip hidden-el">Google Drive</span>
+                                </h4>
+                                <span style="font-size:12px;color:var(--text-muted);">
+                                    Google Drive share link, YouTube, Loom, Vimeo, or local MP4/WebM
+                                </span>
+                            </div>
+
+                            <div class="video-input-row">
+                                <input type="text" id="demoVideoUrl" placeholder="Paste Google Drive / YouTube / Loom / Vimeo / MP4 link (e.g., https://drive.google.com/file/d/.../view)" oninput="updateDemoVideoUI()" />
+                                <input type="text" id="demoVideoCaption" placeholder="Video caption (e.g., Full App Walkthrough)" style="max-width:250px;" />
+                                <input type="file" id="demoVideoFileInput" accept="video/mp4,video/webm,video/quicktime,video/ogg" style="display:none;" onchange="handleDemoVideoUpload(event)" />
+                                <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('demoVideoFileInput').click()" id="uploadVideoBtn" title="Upload MP4/WebM to local folder (XAMPP)">
+                                    <i class="fas fa-upload"></i> Upload Video
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="previewDemoVideo()" id="previewDemoVideoBtn" disabled>
+                                    <i class="fas fa-play"></i> Preview
+                                </button>
+                            </div>
+                            <small style="color:var(--text-muted);font-size:11px;">
+                                <i class="fab fa-google-drive" style="color:#6EE7B7;margin-right:4px;"></i>
+                                <strong>Google Drive Tip:</strong> Set sharing to <em>"Anyone with the link → Viewer"</em> — paste the normal share link and it auto-converts to an inline preview player!
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Project Gallery Screens Uploader & Manager -->
+                    <div class="form-group full" id="galleryManagerSection">
+                        <div class="gallery-manager-box">
+                            <div class="gallery-manager-top">
+                                <h4>
+                                    <i class="fas fa-images"></i>
+                                    Project Gallery Screens &amp; Extra Videos
+                                    <span id="formGalleryCount" style="color:var(--primary-light);font-size:13px;">(0 items)</span>
+                                </h4>
+                                <span style="font-size:12px;color:var(--text-muted);">
+                                    Shown in the showcase slider when visitors click this project card
+                                </span>
+                            </div>
+
+                            <!-- Drag & Drop / Multi-file Upload Zone -->
+                            <div class="gallery-dropzone" id="galleryDropzone" onclick="document.getElementById('galleryFilesInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p id="dropzoneText">Click to upload or drag &amp; drop gallery screen images or MP4 videos here</p>
+                                <small>Supports multiple PNG, JPG, WEBP, GIF images (10MB) or MP4/WEBM clips (60MB)</small>
+                                <input type="file" id="galleryFilesInput" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm,video/quicktime" multiple style="display:none;" onchange="handleGalleryFilesSelected(event)" />
+                            </div>
+
+                            <!-- Add by Path / URL (Image or Video Link) -->
+                            <div class="gallery-manual-add">
+                                <input type="text" id="manualScreenPath" placeholder="Or paste image path OR Google Drive / YouTube / Loom / MP4 video URL" />
+                                <input type="text" id="manualScreenCaption" placeholder="Optional caption (e.g., Home Screen or Demo Video)" style="max-width:260px;" />
+                                <button type="button" class="btn btn-outline btn-sm" onclick="addManualGalleryScreen()">
+                                    <i class="fas fa-plus"></i> Add Screen / Video
+                                </button>
+                            </div>
+
+                            <!-- Uploaded Screens Grid -->
+                            <div class="gallery-admin-grid" id="galleryAdminGrid"></div>
+                        </div>
                     </div>
 
                     <!-- Technologies -->
@@ -654,7 +1235,7 @@
                         <div id="techContainer">
                             <div class="tech-tags" id="techTags"></div>
                             <div class="add-tech-input">
-                                <input type="text" id="techInput" placeholder="Add technology (e.g., Flutter, Node.js)" />
+                                <input type="text" id="techInput" placeholder="Add technology (e.g., Flutter, Node.js)" onkeydown="if(event.key==='Enter'){event.preventDefault();addTechnology();}" />
                                 <button type="button" onclick="addTechnology()">Add</button>
                             </div>
                         </div>
@@ -691,31 +1272,65 @@
             </form>
         </div>
 
-        <!-- Table -->
+        <!-- Category Filter Bar -->
+        <div class="admin-filter-bar">
+            <div class="filter-pills" id="adminFilterPills">
+                <button type="button" class="filter-pill active" data-filter="all" onclick="setAdminFilter('all', this)">All</button>
+                <button type="button" class="filter-pill" data-filter="mobile" onclick="setAdminFilter('mobile', this)">Mobile Apps</button>
+                <button type="button" class="filter-pill" data-filter="webapp" onclick="setAdminFilter('webapp', this)">Web Apps</button>
+                <button type="button" class="filter-pill" data-filter="website" onclick="setAdminFilter('website', this)">Websites</button>
+                <button type="button" class="filter-pill" data-filter="desktop" onclick="setAdminFilter('desktop', this)">Desktop Apps</button>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);">
+                Tip: Click any project's <strong>Screens</strong> badge or <i class="fas fa-images"></i> button to upload gallery screenshots.
+            </div>
+        </div>
+
+        <!-- Projects Table -->
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
-                        <th style="width:50px;">ID</th>
-                        <th>Title</th>
+                        <th style="width:55px;">ID</th>
+                        <th>Project</th>
                         <th>Category</th>
+                        <th>Gallery Screens</th>
                         <th>Tech</th>
-                        <th style="width:100px;">Actions</th>
+                        <th style="width:130px;">Actions</th>
                     </tr>
                 </thead>
-                <tbody id="projectsTableBody">
-                    <!-- Projects will be rendered here -->
-                </tbody>
+                <tbody id="projectsTableBody"></tbody>
             </table>
         </div>
 
         <!-- Empty State -->
-        <div id="emptyState" style="text-align:center;padding:60px 20px;color:var(--text-muted);display:none;">
-            <i class="fas fa-folder-open" style="font-size:48px;color:var(--text-muted);"></i>
-            <h3 style="margin:16px 0 8px;">No Projects Loaded</h3>
-            <p>Click "Load File" to open your projects.json file.</p>
+        <div id="emptyState" style="text-align:center;padding:56px 20px;color:var(--text-muted);display:none;">
+            <i class="fas fa-folder-open" style="font-size:44px;color:var(--text-muted);"></i>
+            <h3 style="margin:14px 0 6px;">No Projects Found</h3>
+            <p>Load your projects.json file or click "Add Project" to create one.</p>
         </div>
     </div>
+
+    <!-- Quick Image / Video Preview Modal -->
+    <div class="admin-preview-overlay" id="adminPreviewOverlay" onclick="closeAdminPreview()">
+        <div class="admin-preview-box" onclick="event.stopPropagation()">
+            <img id="adminPreviewImg" src="" alt="Preview" />
+            <iframe id="adminPreviewIframe" class="admin-preview-video-frame hidden-el" src="" title="Video Preview" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>
+            <video id="adminPreviewVideo" class="admin-preview-video-frame hidden-el" controls playsinline></video>
+            <p id="adminPreviewCaption"></p>
+            <div style="display:flex;gap:10px;align-items:center;">
+                <a id="adminPreviewExternal" class="btn btn-outline btn-sm hidden-el" href="#" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-external-link-alt"></i> Open Original Link
+                </a>
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminPreview()">
+                    <i class="fas fa-times"></i> Close Preview
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fallback hidden JSON input -->
+    <input type="file" id="fallbackJsonInput" accept=".json" style="display:none;" />
 
     <!-- Toast Notification -->
     <div class="toast" id="toast">
@@ -725,23 +1340,179 @@
 
     <script>
         // =============================================
-        // ADMIN - DIRECT JSON FILE EDITING
+        // ADMIN PANEL — PROJECTS & GALLERY SCREENS
         // =============================================
+        const API_URL = '../api/admin_api.php';
 
         let projects = [];
         let editingId = null;
         let nextId = 1;
         let techList = [];
+        let galleryList = [];
+        let pendingDeleteFiles = [];
         let fileHandle = null;
+        let phpMode = false;
+        let activeFilter = 'all';
 
-        // ----- LOAD FILE -----
+        // ----- HELPERS -----
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function resolvePreviewSrc(src) {
+            if (!src) return '';
+            const trimmed = String(src).trim();
+            if (/^(https?:\/\/|data:|blob:|\/|\.\.\/)/i.test(trimmed)) {
+                return trimmed;
+            }
+            return '../' + trimmed;
+        }
+
+        function parseVideoSource(url) {
+            if (!url) return null;
+            const clean = String(url).trim();
+            if (!clean) return null;
+
+            if (/\.(mp4|webm|mov|ogg|m4v)(\?.*)?$/i.test(clean)) {
+                return { kind: 'direct', embedUrl: resolvePreviewSrc(clean), externalUrl: resolvePreviewSrc(clean), provider: 'MP4 Video' };
+            }
+            if (/drive\.google\.com/i.test(clean)) {
+                const mFile = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+                const mId = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                const fileId = mFile ? mFile[1] : (mId ? mId[1] : null);
+                if (fileId) {
+                    return {
+                        kind: 'iframe',
+                        embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+                        externalUrl: `https://drive.google.com/file/d/${fileId}/view`,
+                        provider: 'Google Drive'
+                    };
+                }
+                return { kind: 'iframe', embedUrl: clean, externalUrl: clean, provider: 'Google Drive' };
+            }
+            const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
+            if (ytMatch) {
+                return { kind: 'iframe', embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`, externalUrl: clean, provider: 'YouTube' };
+            }
+            const loomMatch = clean.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/i);
+            if (loomMatch) {
+                return { kind: 'iframe', embedUrl: `https://www.loom.com/embed/${loomMatch[1]}`, externalUrl: clean, provider: 'Loom' };
+            }
+            const vimeoMatch = clean.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+            if (vimeoMatch) {
+                return { kind: 'iframe', embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`, externalUrl: clean, provider: 'Vimeo' };
+            }
+            return null;
+        }
+
+        function normalizeGalleryArray(raw) {
+            if (!Array.isArray(raw)) return [];
+            return raw
+                .map((item, idx) => {
+                    if (typeof item === 'string' && item.trim()) {
+                        const src = item.trim();
+                        const isVid = parseVideoSource(src) !== null;
+                        return { type: isVid ? 'video' : 'image', src, caption: isVid ? 'Video Demo' : `Screen ${idx + 1}` };
+                    }
+                    if (item && typeof item === 'object' && item.src && String(item.src).trim()) {
+                        const src = String(item.src).trim();
+                        const isVid = (item.type === 'video') || (parseVideoSource(src) !== null);
+                        return {
+                            type: isVid ? 'video' : 'image',
+                            src,
+                            caption: item.caption ? String(item.caption).trim() : ''
+                        };
+                    }
+                    return null;
+                })
+                .filter(Boolean);
+        }
+
+        function normalizeProject(p) {
+            return {
+                ...p,
+                demo_video: p.demo_video || '',
+                demo_video_caption: p.demo_video_caption || '',
+                technologies: Array.isArray(p.technologies) ? p.technologies : [],
+                gallery: normalizeGalleryArray(p.gallery)
+            };
+        }
+
+        // ----- INITIALIZE SERVER / FILE MODE -----
+        async function initAdmin() {
+            setupDropzone();
+            setupFallbackJsonInput();
+
+            // 1. Check if local PHP API is running (XAMPP localhost)
+            try {
+                const res = await fetch(`${API_URL}?action=ping`, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.success && data.mode === 'php') {
+                        phpMode = true;
+                        document.getElementById('modeHint').innerHTML =
+                            '<i class="fas fa-bolt" style="color:var(--success);"></i> XAMPP Server Mode: Uploaded images save directly to <code>assets/img/work/gallery/</code> &amp; auto-save to <code>projects.json</code>';
+                        await loadFromServer();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.info('Local PHP API not detected; using static file mode.', err);
+            }
+
+            // 2. Fallback: Try fetching projects.json if served via static HTTP
+            try {
+                const res = await fetch('../assets/data/projects.json?v=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data)) {
+                        projects = data.map(normalizeProject);
+                        nextId = projects.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
+                        renderTable();
+                        updateStats();
+                        updateFileStatus('Loaded assets/data/projects.json (Static mode — click "Save Changes" to save/download JSON)', 'loaded');
+                        return;
+                    }
+                }
+            } catch (_) {
+                // Likely file:// protocol
+            }
+
+            renderTable();
+            updateStats();
+            updateFileStatus('No file loaded — Click "Load JSON File" or open via http://localhost/my-portfolio-web/admin/admin.html', 'not-loaded');
+        }
+
+        async function loadFromServer() {
+            try {
+                const res = await fetch(`${API_URL}?action=load&v=${Date.now()}`, { cache: 'no-store' });
+                const data = await res.json();
+                if (data.success && Array.isArray(data.projects)) {
+                    projects = data.projects.map(normalizeProject);
+                    nextId = projects.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
+                    renderTable();
+                    updateStats();
+                    updateFileStatus(`Connected to XAMPP Server · Loaded ${projects.length} projects from assets/data/projects.json`, 'loaded');
+                } else {
+                    throw new Error(data.error || 'Could not load projects');
+                }
+            } catch (err) {
+                console.error(err);
+                updateFileStatus('Server load failed: ' + err.message, 'error');
+                showToast('Failed to load projects from server: ' + err.message, 'error');
+            }
+        }
+
+        // ----- LOAD JSON FILE (MANUAL) -----
         async function loadFromFile() {
             try {
-                // Check if File System Access API is supported
                 if (!('showOpenFilePicker' in window)) {
-                    showToast('File System Access API not supported. Use Chrome or Edge.', 'error');
-                    // Fallback: use input file
-                    document.getElementById('fileInput').click();
+                    document.getElementById('fallbackJsonInput').click();
                     return;
                 }
 
@@ -758,20 +1529,17 @@
                     const file = await handle.getFile();
                     const contents = await file.text();
                     const data = JSON.parse(contents);
-                    
+
                     if (Array.isArray(data)) {
-                        projects = data.map(p => ({
-                            ...p,
-                            technologies: p.technologies || []
-                        }));
+                        projects = data.map(normalizeProject);
                         nextId = projects.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
                         renderTable();
                         updateStats();
-                        updateFileStatus('✅ File loaded: ' + file.name, 'loaded');
+                        updateFileStatus('File loaded: ' + file.name, 'loaded');
                         showToast('File loaded successfully!', 'success');
                     } else {
                         showToast('Invalid JSON format. Expected an array.', 'error');
-                        updateFileStatus('❌ Invalid JSON format', 'error');
+                        updateFileStatus('Invalid JSON format', 'error');
                     }
                 }
             } catch (error) {
@@ -782,18 +1550,65 @@
             }
         }
 
-        // ----- SAVE TO FILE -----
-        async function saveToFile() {
+        function setupFallbackJsonInput() {
+            const input = document.getElementById('fallbackJsonInput');
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const data = JSON.parse(ev.target.result);
+                        if (Array.isArray(data)) {
+                            projects = data.map(normalizeProject);
+                            nextId = projects.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
+                            renderTable();
+                            updateStats();
+                            updateFileStatus('File loaded: ' + file.name, 'loaded');
+                            showToast('File loaded successfully!', 'success');
+                        }
+                    } catch (err) {
+                        showToast('Error parsing JSON: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+                input.value = '';
+            });
+        }
+
+        // ----- SAVE PROJECTS -----
+        async function saveProjects(silent = false) {
             if (!projects || projects.length === 0) {
-                showToast('No projects to save!', 'warning');
+                if (!silent) showToast('No projects to save!', 'warning');
                 return;
             }
 
+            // Server mode (XAMPP PHP)
+            if (phpMode && !fileHandle) {
+                try {
+                    const res = await fetch(`${API_URL}?action=save_projects`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ projects })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        throw new Error(data.error || 'Server save failed');
+                    }
+                    updateFileStatus(`Saved ${projects.length} projects directly to assets/data/projects.json`, 'loaded');
+                    if (!silent) showToast('Saved directly to assets/data/projects.json!', 'success');
+                    return;
+                } catch (err) {
+                    console.error('Server save error:', err);
+                    showToast('Server save error: ' + err.message, 'error');
+                    return;
+                }
+            }
+
+            // File System Access API / Download fallback
             try {
-                // If no file handle, ask user to select/create a file
                 if (!fileHandle) {
                     if (!('showSaveFilePicker' in window)) {
-                        // Fallback: download
                         downloadJSON();
                         return;
                     }
@@ -807,12 +1622,11 @@
                 }
 
                 const writable = await fileHandle.createWritable();
-                const jsonData = JSON.stringify(projects, null, 4);
-                await writable.write(jsonData);
+                await writable.write(JSON.stringify(projects, null, 4));
                 await writable.close();
 
-                updateFileStatus('✅ Saved to file', 'loaded');
-                showToast('Projects saved to file!', 'success');
+                updateFileStatus('Saved to projects.json', 'loaded');
+                if (!silent) showToast('Projects saved to file!', 'success');
             } catch (error) {
                 if (error.name !== 'AbortError' && error.name !== 'UserAbortError') {
                     console.error('Error saving file:', error);
@@ -821,13 +1635,7 @@
             }
         }
 
-        // ----- DOWNLOAD JSON (Fallback) -----
         function downloadJSON() {
-            if (!projects || projects.length === 0) {
-                showToast('No projects to download!', 'warning');
-                return;
-            }
-
             const jsonStr = JSON.stringify(projects, null, 4);
             const blob = new Blob([jsonStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -838,18 +1646,445 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('JSON downloaded successfully!', 'success');
+            showToast('projects.json downloaded! Replace assets/data/projects.json with it.', 'success');
         }
 
-        // ----- UPDATE FILE STATUS -----
         function updateFileStatus(message, status) {
-            const statusDot = document.getElementById('statusDot');
-            const statusText = document.getElementById('fileStatusText');
-            statusDot.className = 'status-dot ' + status;
-            statusText.textContent = '📄 ' + message;
+            document.getElementById('statusDot').className = 'status-dot ' + status;
+            document.getElementById('fileStatusText').textContent = message;
         }
 
-        // ----- TECHNOLOGIES MANAGEMENT -----
+        // ----- MAIN IMAGE UPLOAD & PREVIEW -----
+        function updateMainImagePreview() {
+            const path = document.getElementById('projectImage').value.trim();
+            const preview = document.getElementById('mainImagePreview');
+            if (!path) {
+                preview.innerHTML = '<i class="fas fa-image"></i>';
+                return;
+            }
+            preview.innerHTML = `<img src="${escapeHtml(resolvePreviewSrc(path))}" alt="Main preview" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-image-slash\\'></i>'" />`;
+        }
+
+        async function handleMainImageUpload(event) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+
+            const btn = document.getElementById('uploadMainBtn');
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+            try {
+                const projectId = document.getElementById('projectId').value || nextId;
+                if (phpMode) {
+                    const formData = new FormData();
+                    formData.append('type', 'main');
+                    formData.append('project_id', projectId);
+                    formData.append('files[]', file);
+
+                    const res = await fetch(`${API_URL}?action=upload`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success || !data.uploaded?.length) {
+                        throw new Error(data.error || 'Upload failed');
+                    }
+                    document.getElementById('projectImage').value = data.uploaded[0].src;
+                    updateMainImagePreview();
+                    showToast('Main card image uploaded!', 'success');
+                } else {
+                    const dataUrl = await compressImageToDataUrl(file, 1400, 0.85);
+                    document.getElementById('projectImage').value = dataUrl;
+                    updateMainImagePreview();
+                    showToast('Image embedded (open via XAMPP localhost to save as a file).', 'warning');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Main image upload failed: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        // ----- DEMO VIDEO HANDLERS -----
+        function updateDemoVideoUI() {
+            const url = document.getElementById('demoVideoUrl').value.trim();
+            const chip = document.getElementById('demoVideoProviderChip');
+            const previewBtn = document.getElementById('previewDemoVideoBtn');
+            previewBtn.disabled = !url;
+
+            if (!url) {
+                chip.classList.add('hidden-el');
+                return;
+            }
+            const parsed = parseVideoSource(url);
+            chip.textContent = parsed ? parsed.provider : 'External Video Link';
+            chip.classList.remove('hidden-el');
+        }
+
+        function previewDemoVideo() {
+            const url = document.getElementById('demoVideoUrl').value.trim();
+            const caption = document.getElementById('demoVideoCaption').value.trim() || 'Screen Recording Demo';
+            if (!url) return;
+            openAdminVideoPreview(url, caption);
+        }
+
+        async function handleDemoVideoUpload(event) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+
+            if (!phpMode) {
+                showToast('Local video uploads require XAMPP mode (http://localhost/...). Or paste a Google Drive / YouTube link!', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('uploadVideoBtn');
+            const origHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+
+            try {
+                const projectId = document.getElementById('projectId').value || nextId;
+                const formData = new FormData();
+                formData.append('type', 'video');
+                formData.append('project_id', projectId);
+                formData.append('files[]', file);
+
+                const res = await fetch(`${API_URL}?action=upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success || !data.uploaded?.length) {
+                    throw new Error(data.error || 'Video upload failed');
+                }
+                document.getElementById('demoVideoUrl').value = data.uploaded[0].src;
+                if (!document.getElementById('demoVideoCaption').value.trim()) {
+                    document.getElementById('demoVideoCaption').value = data.uploaded[0].caption || 'Screen Recording Demo';
+                }
+                updateDemoVideoUI();
+                showToast('Demo video uploaded!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Video upload failed: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origHtml;
+            }
+        }
+
+        // ----- GALLERY SCREENS UPLOAD & MANAGEMENT -----
+        function setupDropzone() {
+            const dropzone = document.getElementById('galleryDropzone');
+            if (!dropzone) return;
+
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.add('dragover');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropzone.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.remove('dragover');
+                });
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                const files = Array.from(e.dataTransfer.files || []).filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'));
+                if (files.length > 0) {
+                    uploadGalleryFiles(files);
+                } else {
+                    showToast('Please drop image or MP4/WebM video files.', 'warning');
+                }
+            });
+        }
+
+        function handleGalleryFilesSelected(event) {
+            const files = Array.from(event.target.files || []);
+            event.target.value = '';
+            if (files.length > 0) {
+                uploadGalleryFiles(files);
+            }
+        }
+
+        async function uploadGalleryFiles(files) {
+            const dropzoneText = document.getElementById('dropzoneText');
+            const origText = dropzoneText.textContent;
+            dropzoneText.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Uploading ${files.length} screen${files.length > 1 ? 's' : ''}...`;
+
+            const projectId = document.getElementById('projectId').value || nextId;
+
+            try {
+                if (phpMode) {
+                    const formData = new FormData();
+                    formData.append('type', 'gallery');
+                    formData.append('project_id', projectId);
+                    files.forEach(file => formData.append('files[]', file));
+
+                    const res = await fetch(`${API_URL}?action=upload`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        throw new Error(data.error || 'Upload failed');
+                    }
+
+                    (data.uploaded || []).forEach(item => {
+                        galleryList.push({
+                            type: item.type === 'video' ? 'video' : 'image',
+                            src: item.src,
+                            caption: item.caption || ''
+                        });
+                    });
+
+                    renderGalleryAdminGrid();
+
+                    const uploadedCount = (data.uploaded || []).length;
+                    if (data.errors && data.errors.length > 0) {
+                        showToast(`Uploaded ${uploadedCount} screen(s), ${data.errors.length} failed.`, 'warning');
+                    } else {
+                        showToast(`Uploaded ${uploadedCount} gallery screen${uploadedCount > 1 ? 's' : ''}! Click Save/Update Project to persist.`, 'success');
+                    }
+                } else {
+                    // Static fallback: compress & embed as data URL
+                    for (const file of files) {
+                        const dataUrl = await compressImageToDataUrl(file, 1280, 0.82);
+                        const caption = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+                        galleryList.push({ src: dataUrl, caption });
+                    }
+                    renderGalleryAdminGrid();
+                    showToast(`Added ${files.length} screen(s) in static mode. Use XAMPP localhost to save separate image files.`, 'warning');
+                }
+            } catch (err) {
+                console.error('Gallery upload error:', err);
+                showToast('Upload failed: ' + err.message, 'error');
+            } finally {
+                dropzoneText.textContent = origText;
+            }
+        }
+
+        function compressImageToDataUrl(file, maxDim = 1280, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Failed to read image file'));
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = () => resolve(e.target.result);
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            const ratio = Math.min(maxDim / width, maxDim / height);
+                            width = Math.round(width * ratio);
+                            height = Math.round(height * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/webp', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function addManualGalleryScreen() {
+            const pathInput = document.getElementById('manualScreenPath');
+            const captionInput = document.getElementById('manualScreenCaption');
+            const src = pathInput.value.trim();
+            const caption = captionInput.value.trim();
+
+            if (!src) {
+                showToast('Enter an image path or video link first.', 'warning');
+                return;
+            }
+
+            const parsedVideo = parseVideoSource(src);
+            const isVideo = parsedVideo !== null;
+            galleryList.push({
+                type: isVideo ? 'video' : 'image',
+                src,
+                caption: caption || (isVideo ? `${parsedVideo.provider} Screen Recording` : '')
+            });
+            pathInput.value = '';
+            captionInput.value = '';
+            renderGalleryAdminGrid();
+            showToast(isVideo ? `${parsedVideo.provider} video added to gallery!` : 'Gallery screen added!', 'success');
+        }
+
+        function updateScreenCaption(index, value) {
+            if (galleryList[index]) {
+                galleryList[index].caption = value;
+            }
+        }
+
+        function moveGalleryScreen(index, delta) {
+            const target = index + delta;
+            if (target < 0 || target >= galleryList.length) return;
+            const temp = galleryList[index];
+            galleryList[index] = galleryList[target];
+            galleryList[target] = temp;
+            renderGalleryAdminGrid();
+        }
+
+        function useAsMainImage(index) {
+            const item = galleryList[index];
+            if (!item) return;
+            document.getElementById('projectImage').value = item.src;
+            updateMainImagePreview();
+            showToast('Set as main card image!', 'success');
+        }
+
+        function removeGalleryScreen(index) {
+            const removed = galleryList.splice(index, 1)[0];
+            if (removed && removed.src && removed.src.startsWith('assets/img/work/gallery/')) {
+                pendingDeleteFiles.push(removed.src);
+            }
+            renderGalleryAdminGrid();
+        }
+
+        function renderGalleryAdminGrid() {
+            const grid = document.getElementById('galleryAdminGrid');
+            const countBadge = document.getElementById('formGalleryCount');
+            countBadge.textContent = `(${galleryList.length} item${galleryList.length === 1 ? '' : 's'})`;
+
+            if (!galleryList.length) {
+                grid.innerHTML = `
+                    <div class="gallery-empty-hint" style="grid-column:1/-1;">
+                        <i class="fas fa-images" style="margin-right:6px;color:var(--primary-light);"></i>
+                        No gallery screens or extra videos added yet. Upload screenshots or paste a Google Drive / YouTube video link above.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = galleryList.map((screen, index) => {
+                const parsedVideo = parseVideoSource(screen.src);
+                const isVideo = screen.type === 'video' || parsedVideo !== null;
+                const previewUrl = resolvePreviewSrc(screen.src);
+                const shortPath = screen.src.startsWith('data:') ? 'Embedded image (data URL)' : screen.src;
+                const providerLabel = parsedVideo ? parsedVideo.provider : 'Video';
+
+                return `
+                    <div class="gallery-screen-card">
+                        <div class="gallery-screen-thumb ${isVideo ? 'is-video-card' : ''}" onclick="openAdminPreview(${index})" title="${isVideo ? 'Click to preview video' : 'Click to preview full size'}">
+                            <span class="screen-order-badge">#${index + 1}</span>
+                            <button type="button" class="screen-remove-btn" onclick="event.stopPropagation(); removeGalleryScreen(${index})" title="Remove item">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            ${isVideo ? `
+                                <i class="fas fa-play-circle video-play-icon"></i>
+                                <span class="video-provider-tag">${escapeHtml(providerLabel)}</span>
+                            ` : `
+                                <img src="${escapeHtml(previewUrl)}" alt="${escapeHtml(screen.caption || 'Screen ' + (index + 1))}" />
+                            `}
+                        </div>
+                        <div class="gallery-screen-meta">
+                            <input type="text"
+                                   value="${escapeHtml(screen.caption || '')}"
+                                   placeholder="${isVideo ? 'Video caption...' : 'Screen title / caption...'}"
+                                   oninput="updateScreenCaption(${index}, this.value)" />
+                            <div class="screen-path" title="${escapeHtml(shortPath)}">${escapeHtml(shortPath)}</div>
+                            <div class="gallery-screen-actions">
+                                <div style="display:flex;gap:4px;">
+                                    <button type="button" class="screen-mini-btn" onclick="moveGalleryScreen(${index}, -1)" ${index === 0 ? 'disabled' : ''} title="Move left">
+                                        <i class="fas fa-arrow-left"></i>
+                                    </button>
+                                    <button type="button" class="screen-mini-btn" onclick="moveGalleryScreen(${index}, 1)" ${index === galleryList.length - 1 ? 'disabled' : ''} title="Move right">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </button>
+                                </div>
+                                ${isVideo ? `
+                                    <button type="button" class="screen-mini-btn" onclick="openAdminPreview(${index})" title="Preview Video">
+                                        <i class="fas fa-play"></i> Play
+                                    </button>
+                                ` : `
+                                    <button type="button" class="screen-mini-btn" onclick="useAsMainImage(${index})" title="Use as Main Card Image">
+                                        <i class="fas fa-star"></i> Main
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAdminVideoPreview(url, caption) {
+            const img = document.getElementById('adminPreviewImg');
+            const iframe = document.getElementById('adminPreviewIframe');
+            const video = document.getElementById('adminPreviewVideo');
+            const extLink = document.getElementById('adminPreviewExternal');
+
+            img.classList.add('hidden-el');
+            iframe.classList.add('hidden-el');
+            iframe.src = '';
+            video.classList.add('hidden-el');
+            try { video.pause(); } catch (_) {}
+            video.removeAttribute('src');
+
+            const meta = parseVideoSource(url) || { kind: 'iframe', embedUrl: url, externalUrl: url, provider: 'Video' };
+            if (meta.kind === 'direct') {
+                video.src = meta.embedUrl;
+                video.classList.remove('hidden-el');
+            } else {
+                iframe.src = meta.embedUrl;
+                iframe.classList.remove('hidden-el');
+            }
+
+            extLink.href = meta.externalUrl || url;
+            extLink.classList.remove('hidden-el');
+            document.getElementById('adminPreviewCaption').textContent = caption || `${meta.provider} Preview`;
+            document.getElementById('adminPreviewOverlay').classList.add('active');
+        }
+
+        function openAdminPreview(index) {
+            const screen = galleryList[index];
+            if (!screen) return;
+            const isVideo = screen.type === 'video' || parseVideoSource(screen.src) !== null;
+            if (isVideo) {
+                openAdminVideoPreview(screen.src, screen.caption || `Video #${index + 1}`);
+                return;
+            }
+            const img = document.getElementById('adminPreviewImg');
+            const iframe = document.getElementById('adminPreviewIframe');
+            const video = document.getElementById('adminPreviewVideo');
+            const extLink = document.getElementById('adminPreviewExternal');
+
+            iframe.classList.add('hidden-el');
+            iframe.src = '';
+            video.classList.add('hidden-el');
+            extLink.classList.add('hidden-el');
+            img.classList.remove('hidden-el');
+            img.src = resolvePreviewSrc(screen.src);
+            document.getElementById('adminPreviewCaption').textContent = screen.caption || `Screen #${index + 1}`;
+            document.getElementById('adminPreviewOverlay').classList.add('active');
+        }
+
+        function closeAdminPreview() {
+            const iframe = document.getElementById('adminPreviewIframe');
+            const video = document.getElementById('adminPreviewVideo');
+            if (iframe) iframe.src = '';
+            if (video) {
+                try { video.pause(); } catch (_) {}
+                video.removeAttribute('src');
+            }
+            document.getElementById('adminPreviewOverlay').classList.remove('active');
+        }
+
+        // ----- TECHNOLOGIES -----
         function addTechnology() {
             const input = document.getElementById('techInput');
             const tech = input.value.trim();
@@ -869,64 +2104,110 @@
             const container = document.getElementById('techTags');
             container.innerHTML = techList.map((tech, index) => `
                 <span class="tech-tag">
-                    ${tech}
-                    <span class="remove-tech" onclick="removeTechnology(${index})">×</span>
+                    ${escapeHtml(tech)}
+                    <span class="remove-tech" onclick="removeTechnology(${index})">&times;</span>
                 </span>
             `).join('');
         }
 
-        // ----- RENDER TABLE -----
+        // ----- TABLE & STATS -----
+        function setAdminFilter(filter, btn) {
+            activeFilter = filter;
+            document.querySelectorAll('#adminFilterPills .filter-pill').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderTable();
+        }
+
         function renderTable() {
             const tbody = document.getElementById('projectsTableBody');
             const emptyState = document.getElementById('emptyState');
 
-            if (!projects || projects.length === 0) {
+            const visible = activeFilter === 'all'
+                ? projects
+                : projects.filter(p => p.category === activeFilter);
+
+            if (!visible || visible.length === 0) {
                 tbody.innerHTML = '';
                 emptyState.style.display = 'block';
                 return;
             }
             emptyState.style.display = 'none';
 
-            tbody.innerHTML = projects.map(p => `
-                <tr>
-                    <td><span style="color:var(--text-muted);">#${p.id}</span></td>
-                    <td class="title-cell">${p.title}</td>
-                    <td><span class="category-badge ${p.category}">${p.category}</span></td>
-                    <td>
-                        <div class="tech-list">
-                            ${p.technologies && p.technologies.length > 0 
-                                ? p.technologies.slice(0, 3).map(t => `<span>${t}</span>`).join('') 
-                                + (p.technologies.length > 3 ? `<span>+${p.technologies.length - 3}</span>` : '')
-                                : '<span style="color:var(--text-muted);">No tech</span>'
-                            }
-                        </div>
-                    </td>
-                    <td>
-                        <div class="action-btns">
-                            <button class="btn-icon edit" onclick="editProject(${p.id})" title="Edit">
-                                <i class="fas fa-pen"></i>
-                            </button>
-                            <button class="btn-icon delete" onclick="deleteProject(${p.id})" title="Delete">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = visible.map(p => {
+                const galleryItems = Array.isArray(p.gallery) ? p.gallery : [];
+                const screenCount = galleryItems.filter(g => g.type !== 'video').length;
+                const hasVideo = Boolean(p.demo_video && p.demo_video.trim()) || galleryItems.some(g => g.type === 'video');
+                const badgeClass = screenCount > 0 ? 'has-screens' : 'empty';
+                const badgeText = screenCount > 0
+                    ? `${screenCount} Screen${screenCount > 1 ? 's' : ''}`
+                    : 'Upload Screens';
+                const thumbSrc = resolvePreviewSrc(p.image);
+
+                return `
+                    <tr>
+                        <td><span style="color:var(--text-muted);">#${p.id}</span></td>
+                        <td>
+                            <div class="project-cell">
+                                <img class="project-thumb-mini" src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(p.title)}" onerror="this.style.visibility='hidden'" />
+                                <span class="title-cell">${escapeHtml(p.title)}</span>
+                            </div>
+                        </td>
+                        <td><span class="category-badge ${escapeHtml(p.category)}">${escapeHtml(p.category)}</span></td>
+                        <td>
+                            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                <button type="button" class="screens-badge ${badgeClass}" onclick="editProject(${p.id}, true)" title="Manage gallery screens & videos">
+                                    <i class="fas fa-images"></i> ${badgeText}
+                                </button>
+                                ${hasVideo ? `
+                                    <button type="button" class="video-badge-pill" onclick="editProject(${p.id}, true)" title="Demo video attached">
+                                        <i class="fas fa-play"></i> Video
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="tech-list">
+                                ${p.technologies && p.technologies.length > 0
+                                    ? p.technologies.slice(0, 3).map(t => `<span>${escapeHtml(t)}</span>`).join('')
+                                      + (p.technologies.length > 3 ? `<span>+${p.technologies.length - 3}</span>` : '')
+                                    : '<span style="color:var(--text-muted);">No tech</span>'
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-btns">
+                                <button type="button" class="btn-icon gallery" onclick="editProject(${p.id}, true)" title="Upload / Manage Gallery Screens">
+                                    <i class="fas fa-images"></i>
+                                </button>
+                                <button type="button" class="btn-icon edit" onclick="editProject(${p.id}, false)" title="Edit Project">
+                                    <i class="fas fa-pen"></i>
+                                </button>
+                                <button type="button" class="btn-icon delete" onclick="deleteProject(${p.id})" title="Delete Project">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
-        // ----- UPDATE STATS -----
         function updateStats() {
             document.getElementById('totalProjects').textContent = projects.length;
             document.getElementById('mobileCount').textContent = projects.filter(p => p.category === 'mobile').length;
             document.getElementById('webappCount').textContent = projects.filter(p => p.category === 'webapp').length;
             document.getElementById('websiteCount').textContent = projects.filter(p => p.category === 'website').length;
+            document.getElementById('desktopCount').textContent = projects.filter(p => p.category === 'desktop').length;
+            const totalScreens = projects.reduce((sum, p) => sum + (Array.isArray(p.gallery) ? p.gallery.length : 0), 0);
+            document.getElementById('totalScreensCount').textContent = totalScreens;
         }
 
-        // ----- SHOW ADD FORM -----
+        // ----- FORM CONTROLS -----
         function showAddForm() {
             editingId = null;
             techList = [];
+            galleryList = [];
+            pendingDeleteFiles = [];
             document.getElementById('formTitle').textContent = 'Add New Project';
             document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Save Project';
             document.getElementById('projectForm').reset();
@@ -934,26 +2215,37 @@
             document.getElementById('githubFrontend').value = '';
             document.getElementById('githubBackend').value = '';
             document.getElementById('liveDemo').value = '';
+            document.getElementById('demoVideoUrl').value = '';
+            document.getElementById('demoVideoCaption').value = '';
+            updateDemoVideoUI();
+            updateMainImagePreview();
             renderTechTags();
-            document.getElementById('formCard').classList.add('active');
-            document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            renderGalleryAdminGrid();
+            const card = document.getElementById('formCard');
+            card.classList.add('active');
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // ----- CANCEL FORM -----
         function cancelForm() {
             document.getElementById('formCard').classList.remove('active');
             editingId = null;
             techList = [];
+            galleryList = [];
+            pendingDeleteFiles = [];
         }
 
-        // ----- EDIT PROJECT -----
-        function editProject(id) {
+        function editProject(id, focusGallery = false) {
             const project = projects.find(p => p.id === id);
             if (!project) return;
 
             editingId = id;
             techList = [...(project.technologies || [])];
-            document.getElementById('formTitle').textContent = 'Edit Project';
+            galleryList = normalizeGalleryArray(project.gallery).map(item => ({ ...item }));
+            pendingDeleteFiles = [];
+
+            document.getElementById('formTitle').textContent = focusGallery
+                ? `Manage Gallery · ${project.title}`
+                : `Edit Project · ${project.title}`;
             document.getElementById('submitBtn').innerHTML = '<i class="fas fa-save"></i> Update Project';
             document.getElementById('projectId').value = project.id;
             document.getElementById('projectCategory').value = project.category;
@@ -965,13 +2257,21 @@
             document.getElementById('githubFrontend').value = project.github_frontend || '';
             document.getElementById('githubBackend').value = project.github_backend || '';
             document.getElementById('liveDemo').value = project.live_demo || '';
+            document.getElementById('demoVideoUrl').value = project.demo_video || '';
+            document.getElementById('demoVideoCaption').value = project.demo_video_caption || '';
+
+            updateDemoVideoUI();
+            updateMainImagePreview();
             renderTechTags();
-            document.getElementById('formCard').classList.add('active');
-            document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            renderGalleryAdminGrid();
+
+            const card = document.getElementById('formCard');
+            card.classList.add('active');
+            const scrollTarget = focusGallery ? document.getElementById('demoVideoSection') : card;
+            scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        // ----- DELETE PROJECT -----
-        function deleteProject(id) {
+        async function deleteProject(id) {
             const project = projects.find(p => p.id === id);
             if (!project) return;
 
@@ -979,19 +2279,19 @@
                 projects = projects.filter(p => p.id !== id);
                 renderTable();
                 updateStats();
-                showToast(`"${project.title}" deleted successfully!`, 'warning');
-                // Auto-save to file
-                if (fileHandle) {
-                    saveToFile();
+                showToast(`"${project.title}" deleted.`, 'warning');
+
+                if (phpMode || fileHandle) {
+                    await saveProjects(true);
                 }
             }
         }
 
         // ----- FORM SUBMIT -----
-        document.getElementById('projectForm').addEventListener('submit', function(e) {
+        document.getElementById('projectForm').addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            const id = parseInt(document.getElementById('projectId').value) || nextId;
+            const id = parseInt(document.getElementById('projectId').value, 10) || nextId;
             const category = document.getElementById('projectCategory').value;
             const title = document.getElementById('projectTitle').value.trim();
             const desc = document.getElementById('projectDesc').value.trim();
@@ -1001,11 +2301,26 @@
             const githubFrontend = document.getElementById('githubFrontend').value.trim();
             const githubBackend = document.getElementById('githubBackend').value.trim();
             const liveDemo = document.getElementById('liveDemo').value.trim();
+            const demoVideo = document.getElementById('demoVideoUrl').value.trim();
+            const demoVideoCaption = document.getElementById('demoVideoCaption').value.trim();
 
             if (!title || !desc || !tag || !image || !link) {
                 showToast('Please fill in all required fields.', 'error');
                 return;
             }
+
+            const cleanedGallery = galleryList
+                .filter(item => item && item.src && item.src.trim())
+                .map(item => {
+                    const src = item.src.trim();
+                    const isVid = item.type === 'video' || parseVideoSource(src) !== null;
+                    const entry = {
+                        src,
+                        caption: (item.caption || '').trim()
+                    };
+                    if (isVid) entry.type = 'video';
+                    return entry;
+                });
 
             const projectData = {
                 id,
@@ -1015,31 +2330,57 @@
                 tag,
                 image,
                 link,
-                technologies: techList,
+                technologies: [...techList],
                 github_frontend: githubFrontend,
                 github_backend: githubBackend,
-                live_demo: liveDemo
+                live_demo: liveDemo,
+                demo_video: demoVideo,
+                demo_video_caption: demoVideoCaption,
+                gallery: cleanedGallery
             };
 
-            if (editingId) {
+            const isEditing = editingId !== null;
+            if (isEditing) {
                 const index = projects.findIndex(p => p.id === editingId);
                 if (index !== -1) {
                     projects[index] = projectData;
-                    showToast('Project updated successfully!', 'success');
                 }
             } else {
                 projects.push(projectData);
-                nextId++;
-                showToast('Project added successfully!', 'success');
+                nextId = Math.max(nextId + 1, id + 1);
+            }
+
+            // Delete removed gallery image files from disk (only if no longer referenced anywhere)
+            if (phpMode && pendingDeleteFiles.length > 0) {
+                const stillReferenced = new Set();
+                projects.forEach(p => {
+                    if (p.image) stillReferenced.add(p.image);
+                    (p.gallery || []).forEach(g => stillReferenced.add(g.src));
+                });
+                for (const filePath of pendingDeleteFiles) {
+                    if (!stillReferenced.has(filePath)) {
+                        try {
+                            await fetch(`${API_URL}?action=delete_image`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ path: filePath })
+                            });
+                        } catch (err) {
+                            console.warn('Could not delete removed file:', filePath, err);
+                        }
+                    }
+                }
             }
 
             renderTable();
             updateStats();
             cancelForm();
 
-            // Auto-save to file if file is loaded
-            if (fileHandle) {
-                saveToFile();
+            if (phpMode || fileHandle) {
+                await saveProjects(true);
+                showToast(isEditing ? 'Project & gallery updated and saved!' : 'Project added and saved!', 'success');
+            } else {
+                showToast(isEditing ? 'Project updated! Click "Save Changes" to save JSON.' : 'Project added! Click "Save Changes" to save JSON.', 'success');
             }
         });
 
@@ -1051,80 +2392,29 @@
             const toastMessage = document.getElementById('toastMessage');
             const icon = toast.querySelector('.toast-icon i');
 
-            toast.className = 'toast';
-            toast.classList.add(type);
-
+            toast.className = 'toast ' + type;
             const icons = {
                 success: 'fa-check-circle',
                 error: 'fa-exclamation-circle',
                 warning: 'fa-triangle-exclamation'
             };
             icon.className = `fas ${icons[type] || icons.success}`;
-
             toastMessage.textContent = message;
             toast.classList.add('show');
 
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('show');
-            }, 3000);
+            }, 3400);
         }
 
-        // ----- INIT -----
-        // No hardcoded data - start empty
-        projects = [];
-        renderTable();
-        updateStats();
-        updateFileStatus('📄 Load a JSON file to start editing', 'not-loaded');
+        // Escape key closes admin preview lightbox
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAdminPreview();
+        });
 
-        // Check for File System Access API support
-        if (!('showOpenFilePicker' in window)) {
-            console.warn('File System Access API not supported. Use Chrome or Edge for direct file editing.');
-            // Add fallback file input
-            const fileInput = document.createElement('input');
-            fileInput.type = 'file';
-            fileInput.accept = '.json';
-            fileInput.style.display = 'none';
-            fileInput.id = 'fileInput';
-            fileInput.onchange = function(e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function(ev) {
-                    try {
-                        const data = JSON.parse(ev.target.result);
-                        if (Array.isArray(data)) {
-                            projects = data.map(p => ({ ...p, technologies: p.technologies || [] }));
-                            nextId = projects.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
-                            renderTable();
-                            updateStats();
-                            updateFileStatus('✅ File loaded: ' + file.name, 'loaded');
-                            showToast('File loaded successfully!', 'success');
-                            // Store file reference for saving
-                            window._loadedFile = file;
-                        }
-                    } catch (error) {
-                        showToast('Error parsing JSON: ' + error.message, 'error');
-                    }
-                };
-                reader.readAsText(file);
-            };
-            document.body.appendChild(fileInput);
-            
-            // Override loadFromFile for unsupported browsers
-            window.loadFromFile = function() {
-                document.getElementById('fileInput').click();
-            };
-            
-            // Override saveToFile for unsupported browsers
-            window.saveToFile = function() {
-                downloadJSON();
-            };
-        }
-
-        console.log('✅ Admin panel loaded - No hardcoded data');
-        console.log('💡 Click "Load File" to open your projects.json');
-        console.log('💡 Click "Save to File" to save changes');
+        // Boot
+        initAdmin();
     </script>
 
 </body>

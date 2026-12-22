@@ -108,16 +108,170 @@
         // }
     }
 
+    // ----- HELPER: ESCAPE HTML -----
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    // ----- HELPER: PARSE VIDEO LINK (GOOGLE DRIVE, YOUTUBE, LOOM, VIMEO, DIRECT MP4/WEBM) -----
+    function parseVideoSource(url) {
+        if (!url) return null;
+        const clean = String(url).trim();
+        if (!clean) return null;
+
+        // 1. Direct video file (.mp4, .webm, .mov, .ogg, .m4v)
+        if (/\.(mp4|webm|mov|ogg|m4v)(\?.*)?$/i.test(clean)) {
+            return { kind: 'direct', embedUrl: clean, externalUrl: clean, provider: 'Video' };
+        }
+
+        // 2. Google Drive share / preview / open / uc links
+        if (/drive\.google\.com/i.test(clean)) {
+            let fileId = null;
+            const mFile = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            const mId = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (mFile) fileId = mFile[1];
+            else if (mId) fileId = mId[1];
+
+            if (fileId) {
+                return {
+                    kind: 'iframe',
+                    embedUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+                    externalUrl: `https://drive.google.com/file/d/${fileId}/view`,
+                    provider: 'Drive'
+                };
+            }
+            return { kind: 'iframe', embedUrl: clean, externalUrl: clean, provider: 'Drive' };
+        }
+
+        // 3. YouTube (watch, youtu.be, shorts, embed)
+        const ytMatch = clean.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
+        if (ytMatch) {
+            return {
+                kind: 'iframe',
+                embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`,
+                externalUrl: clean,
+                provider: 'YouTube'
+            };
+        }
+
+        // 4. Loom
+        const loomMatch = clean.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/i);
+        if (loomMatch) {
+            return {
+                kind: 'iframe',
+                embedUrl: `https://www.loom.com/embed/${loomMatch[1]}`,
+                externalUrl: clean,
+                provider: 'Loom'
+            };
+        }
+
+        // 5. Vimeo
+        const vimeoMatch = clean.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+        if (vimeoMatch) {
+            return {
+                kind: 'iframe',
+                embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
+                externalUrl: clean,
+                provider: 'Vimeo'
+            };
+        }
+
+        return null;
+    }
+
+    function isVideoUrl(url) {
+        return parseVideoSource(url) !== null;
+    }
+
+    // ----- HELPER: NORMALIZE PROJECT GALLERY (IMAGES + VIDEOS) -----
+    function getProjectGallery(project) {
+        const items = [];
+
+        // Include dedicated demo_video if present
+        const demoVideoUrl = project.demo_video ? String(project.demo_video).trim() : '';
+        if (demoVideoUrl) {
+            const parsed = parseVideoSource(demoVideoUrl) || {
+                kind: 'iframe',
+                embedUrl: demoVideoUrl,
+                externalUrl: demoVideoUrl,
+                provider: 'Video'
+            };
+            items.push({
+                type: 'video',
+                src: demoVideoUrl,
+                caption: project.demo_video_caption ? String(project.demo_video_caption).trim() : 'Screen Recording Demo',
+                videoMeta: parsed
+            });
+        }
+
+        const rawGallery = Array.isArray(project.gallery) ? project.gallery : [];
+        rawGallery.forEach((item, idx) => {
+            let src = '';
+            let caption = '';
+            let explicitType = '';
+
+            if (typeof item === 'string' && item.trim()) {
+                src = item.trim();
+                caption = `Screen ${idx + 1}`;
+            } else if (item && typeof item === 'object' && item.src && String(item.src).trim()) {
+                src = String(item.src).trim();
+                caption = item.caption ? String(item.caption).trim() : '';
+                explicitType = item.type ? String(item.type).toLowerCase() : '';
+            }
+            if (!src) return;
+
+            // Avoid duplicating demo_video if already in gallery
+            if (demoVideoUrl && src === demoVideoUrl) return;
+
+            const parsedVideo = parseVideoSource(src);
+            const isVideo = explicitType === 'video' || parsedVideo !== null;
+
+            if (isVideo) {
+                items.push({
+                    type: 'video',
+                    src,
+                    caption: caption || 'Video Demo',
+                    videoMeta: parsedVideo || {
+                        kind: 'iframe',
+                        embedUrl: src,
+                        externalUrl: src,
+                        provider: 'Video'
+                    }
+                });
+            } else {
+                items.push({
+                    type: 'image',
+                    src,
+                    caption
+                });
+            }
+        });
+
+        if (items.length > 0) {
+            return items;
+        }
+        if (project.image) {
+            return [{ type: 'image', src: project.image, caption: 'Main Preview' }];
+        }
+        return [];
+    }
+
     // ----- FETCH PROJECTS FROM JSON -----
     async function fetchProjects() {
         const loader = document.getElementById('pageLoader');
         if (loader) loader.classList.remove('hidden');
         try {
-            const response = await fetch('assets/data/projects.json');
+            const response = await fetch('assets/data/projects.json?v=' + Date.now(), { cache: 'no-store' });
             if (!response.ok) throw new Error('Failed to load projects');
             projects = await response.json();
             renderProjects('all');
             setupFilterButtons();
+            setupGalleryModal();
             setupReviewModal();
             renderLogs();
             setupContactForm();
@@ -129,12 +283,12 @@
                     <p>Failed to load projects. Please try again later.</p>
                 </div>
             `;
-        }finally{
-               if (loader) loader.classList.add('hidden');
+        } finally {
+            if (loader) loader.classList.add('hidden');
         }
     }
 
-    // ----- RENDER PORTFOLIO (UPDATED WITH ALL FIELDS) -----
+    // ----- RENDER PORTFOLIO (UPDATED WITH GALLERY SCREENS & VIDEO PREVIEW SUPPORT) -----
     const grid = document.getElementById('portfolioGrid');
 
     function renderProjects(filter = 'all') {
@@ -148,61 +302,425 @@
             `;
             return;
         }
-        grid.innerHTML = filtered.map((p, index) => `
-            <div class="portfolio-item" data-id="${p.id}" data-category="${p.category}" style="animation-delay: ${index * 0.05}s;">
+        grid.innerHTML = filtered.map((p, index) => {
+            const mediaItems = getProjectGallery(p);
+            const hasExplicitMedia = (Array.isArray(p.gallery) && p.gallery.length > 0) || Boolean(p.demo_video && String(p.demo_video).trim());
+            const screenCount = hasExplicitMedia ? mediaItems.filter(m => m.type === 'image').length : 0;
+            const videoCount = hasExplicitMedia ? mediaItems.filter(m => m.type === 'video').length : 0;
+            const firstVideoIndex = mediaItems.findIndex(m => m.type === 'video');
+
+            let overlayText = 'View Preview';
+            if (screenCount > 0 && videoCount > 0) {
+                overlayText = `View ${screenCount} Screen${screenCount > 1 ? 's' : ''} & Video`;
+            } else if (screenCount > 0) {
+                overlayText = `View ${screenCount} Screen${screenCount > 1 ? 's' : ''}`;
+            } else if (videoCount > 0) {
+                overlayText = 'Watch Video Demo';
+            }
+
+            return `
+            <div class="portfolio-item" data-id="${p.id}" data-category="${escapeHtml(p.category)}" style="animation-delay: ${index * 0.05}s;">
                 <div class="thumb">
-                    <img src="${p.image}" alt="${p.title}" loading="lazy" />
-                    <div class="overlay"><i class="fas fa-plus"></i></div>
+                    <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" />
+                    ${(screenCount > 0 || videoCount > 0) ? `
+                        <div class="thumb-badges">
+                            ${videoCount > 0 ? `
+                                <span class="video-count-badge">
+                                    <i class="fas fa-play"></i> Video
+                                </span>
+                            ` : ''}
+                            ${screenCount > 0 ? `
+                                <span class="gallery-count-badge">
+                                    <i class="fas fa-images"></i> ${screenCount} Screen${screenCount > 1 ? 's' : ''}
+                                </span>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                    <div class="overlay">
+                        <i class="fas ${videoCount > 0 && screenCount === 0 ? 'fa-play' : 'fa-images'}"></i>
+                        <span class="overlay-label">${overlayText}</span>
+                    </div>
                 </div>
                 <div class="info">
-                    <span class="tag">${p.tag}</span>
-                    <h5>${p.title}</h5>
-                    <p>${p.desc}</p>
+                    <span class="tag">${escapeHtml(p.tag)}</span>
+                    <h5>${escapeHtml(p.title)}</h5>
+                    <p>${escapeHtml(p.desc)}</p>
                     
                     <!-- Technologies -->
                     ${p.technologies && p.technologies.length > 0 ? `
                         <div style="font-size:12px;color:var(--text-muted);margin:6px 0;line-height:1.6;">
-                            ${p.technologies.slice(0, 4).join(' · ')}
+                            ${p.technologies.slice(0, 4).map(t => escapeHtml(t)).join(' · ')}
                             ${p.technologies.length > 4 ? ` · +${p.technologies.length - 4} more` : ''}
                         </div>
                     ` : ''}
                     
                     <!-- Links -->
                     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
-                        ${p.github_frontend ? `<a href="${p.github_frontend}" target="_blank" class="btn-link"><i class="fab fa-github"></i> Frontend</a>` : ''}
-                        ${p.github_backend ? `<a href="${p.github_backend}" target="_blank" class="btn-link"><i class="fab fa-github"></i> Backend</a>` : ''}
-                        ${p.live_demo ? `<a href="${p.live_demo}" target="_blank" class="btn-link live"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
-                        ${p.link && !p.github_frontend && !p.github_backend ? `<a href="${p.link}" target="_blank" class="btn-link"><i class="fab fa-github"></i> View Project</a>` : ''}
+                        ${p.github_frontend ? `<a href="${escapeHtml(p.github_frontend)}" target="_blank" rel="noopener noreferrer" class="btn-link"><i class="fab fa-github"></i> Frontend</a>` : ''}
+                        ${p.github_backend ? `<a href="${escapeHtml(p.github_backend)}" target="_blank" rel="noopener noreferrer" class="btn-link"><i class="fab fa-github"></i> Backend</a>` : ''}
+                        ${p.live_demo ? `<a href="${escapeHtml(p.live_demo)}" target="_blank" rel="noopener noreferrer" class="btn-link live"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''}
+                        ${p.link && !p.github_frontend && !p.github_backend ? `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="btn-link"><i class="fab fa-github"></i> View Project</a>` : ''}
                     </div>
                     
-                    <button class="review-btn" data-id="${p.id}" data-title="${p.title}" style="margin-top:10px;">
-                        <i class="fas fa-star"></i> Review
-                    </button>
+                    <div class="card-actions-row">
+                        <button type="button" class="gallery-open-btn" data-id="${p.id}">
+                            <i class="fas fa-images"></i> ${screenCount > 0 ? `Gallery (${screenCount})` : 'Preview'}
+                        </button>
+                        ${firstVideoIndex !== -1 ? `
+                            <button type="button" class="video-open-btn" data-id="${p.id}" data-video-index="${firstVideoIndex}">
+                                <i class="fas fa-play-circle"></i> Watch Video
+                            </button>
+                        ` : ''}
+                        <button type="button" class="review-btn" data-id="${p.id}" data-title="${escapeHtml(p.title)}">
+                            <i class="fas fa-star"></i> Review
+                        </button>
+                    </div>
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
 
-        // Click on thumb -> open main link
-        grid.querySelectorAll('.portfolio-item .thumb').forEach((thumb, idx) => {
-            const item = thumb.closest('.portfolio-item');
-            const data = filtered[idx];
-            if (data && data.link) {
-                item.addEventListener('click', (e) => {
-                    if (e.target.closest('.review-btn') || e.target.closest('.btn-link')) return;
-                    window.open(data.link, '_blank');
-                });
-            }
+        // Click anywhere on card (except action links, review button, & video button) -> open Project Gallery Modal
+        grid.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                if (e.target.closest('.review-btn') || e.target.closest('.btn-link') || e.target.closest('.video-open-btn')) return;
+                const id = parseInt(item.dataset.id, 10);
+                const project = projects.find(p => p.id === id);
+                if (project) {
+                    const media = getProjectGallery(project);
+                    const firstImgIdx = media.findIndex(m => m.type === 'image');
+                    openGalleryModal(project, firstImgIdx !== -1 ? firstImgIdx : 0);
+                }
+            });
+        });
+
+        // Dedicated Watch Video button -> opens gallery modal directly on the Video preview slide
+        grid.querySelectorAll('.video-open-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.dataset.id, 10);
+                const videoIdx = parseInt(btn.dataset.videoIndex, 10) || 0;
+                const project = projects.find(p => p.id === id);
+                if (project) {
+                    openGalleryModal(project, videoIdx);
+                }
+            });
         });
 
         // Review buttons
         grid.querySelectorAll('.review-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const id = parseInt(btn.dataset.id);
+                const id = parseInt(btn.dataset.id, 10);
                 const title = btn.dataset.title;
                 openReviewModal(id, title);
             });
         });
+    }
+
+    // ----- PROJECT GALLERY MODAL (IMAGES + VIDEO PREVIEW) -----
+    let galleryModal, galleryProjectTag, galleryProjectTitle, galleryCounter,
+        galleryMainImage, galleryVideoWrap, galleryVideoIframe, galleryVideoPlayer,
+        galleryVideoExternal, galleryCaption, galleryThumbs, galleryProjectDesc,
+        galleryProjectTech, galleryProjectLinks, galleryPrevBtn, galleryNextBtn,
+        galleryZoomBtn, closeGalleryBtn, galleryReviewBtn, galleryStage,
+        galleryLightbox, lightboxImage, lightboxCaption, closeLightboxBtn,
+        lightboxPrevBtn, lightboxNextBtn;
+
+    let activeGalleryProject = null;
+    let activeGalleryScreens = [];
+    let activeGalleryIndex = 0;
+
+    function setupGalleryModal() {
+        galleryModal = document.getElementById('projectGalleryModal');
+        if (!galleryModal) return;
+
+        galleryProjectTag = document.getElementById('galleryProjectTag');
+        galleryProjectTitle = document.getElementById('galleryProjectTitle');
+        galleryCounter = document.getElementById('galleryCounter');
+        galleryMainImage = document.getElementById('galleryMainImage');
+        galleryVideoWrap = document.getElementById('galleryVideoWrap');
+        galleryVideoIframe = document.getElementById('galleryVideoIframe');
+        galleryVideoPlayer = document.getElementById('galleryVideoPlayer');
+        galleryVideoExternal = document.getElementById('galleryVideoExternal');
+        galleryCaption = document.getElementById('galleryCaption');
+        galleryThumbs = document.getElementById('galleryThumbs');
+        galleryProjectDesc = document.getElementById('galleryProjectDesc');
+        galleryProjectTech = document.getElementById('galleryProjectTech');
+        galleryProjectLinks = document.getElementById('galleryProjectLinks');
+        galleryPrevBtn = document.getElementById('galleryPrev');
+        galleryNextBtn = document.getElementById('galleryNext');
+        galleryZoomBtn = document.getElementById('galleryZoomBtn');
+        closeGalleryBtn = document.getElementById('closeGalleryModal');
+        galleryReviewBtn = document.getElementById('galleryReviewBtn');
+        galleryStage = document.getElementById('galleryStage');
+
+        galleryLightbox = document.getElementById('galleryLightbox');
+        lightboxImage = document.getElementById('lightboxImage');
+        lightboxCaption = document.getElementById('lightboxCaption');
+        closeLightboxBtn = document.getElementById('closeGalleryLightbox');
+        lightboxPrevBtn = document.getElementById('lightboxPrev');
+        lightboxNextBtn = document.getElementById('lightboxNext');
+
+        closeGalleryBtn.addEventListener('click', closeGalleryModal);
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) closeGalleryModal();
+        });
+
+        galleryPrevBtn.addEventListener('click', () => stepGallery(-1));
+        galleryNextBtn.addEventListener('click', () => stepGallery(1));
+
+        galleryZoomBtn.addEventListener('click', openLightbox);
+        galleryMainImage.addEventListener('click', openLightbox);
+
+        if (galleryLightbox) {
+            closeLightboxBtn.addEventListener('click', closeLightbox);
+            galleryLightbox.addEventListener('click', (e) => {
+                if (e.target === galleryLightbox) closeLightbox();
+            });
+            lightboxPrevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                stepGallery(-1);
+            });
+            lightboxNextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                stepGallery(1);
+            });
+        }
+
+        galleryReviewBtn.addEventListener('click', () => {
+            if (activeGalleryProject) {
+                openReviewModal(activeGalleryProject.id, activeGalleryProject.title);
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!galleryModal.classList.contains('active')) return;
+            if (e.key === 'Escape') {
+                if (galleryLightbox && galleryLightbox.classList.contains('active')) {
+                    closeLightbox();
+                } else {
+                    closeGalleryModal();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                stepGallery(-1);
+            } else if (e.key === 'ArrowRight') {
+                stepGallery(1);
+            }
+        });
+
+        // Touch swipe support on stage
+        let touchStartX = 0;
+        let touchEndX = 0;
+        galleryStage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        galleryStage.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const delta = touchEndX - touchStartX;
+            if (Math.abs(delta) > 45) {
+                stepGallery(delta < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+    }
+
+    function stopActiveVideo() {
+        if (galleryVideoIframe) {
+            galleryVideoIframe.src = '';
+            galleryVideoIframe.classList.add('hidden');
+        }
+        if (galleryVideoPlayer) {
+            try { galleryVideoPlayer.pause(); } catch (_) {}
+            galleryVideoPlayer.removeAttribute('src');
+            galleryVideoPlayer.load();
+            galleryVideoPlayer.classList.add('hidden');
+        }
+        if (galleryVideoExternal) {
+            galleryVideoExternal.classList.add('hidden');
+        }
+        if (galleryVideoWrap) {
+            galleryVideoWrap.classList.add('hidden');
+        }
+    }
+
+    function openGalleryModal(project, startIndex = 0) {
+        if (!galleryModal) return;
+        activeGalleryProject = project;
+        activeGalleryScreens = getProjectGallery(project);
+        activeGalleryIndex = Math.max(0, Math.min(startIndex, activeGalleryScreens.length - 1));
+
+        galleryProjectTag.textContent = project.tag || project.category || 'Project';
+        galleryProjectTitle.textContent = project.title || 'Project Gallery';
+        galleryProjectDesc.textContent = project.desc || '';
+
+        // Full technologies list
+        const techs = Array.isArray(project.technologies) ? project.technologies : [];
+        galleryProjectTech.innerHTML = techs.map(t => `<span class="gallery-tech-pill">${escapeHtml(t)}</span>`).join('');
+
+        // Links
+        const linksHtml = [];
+        if (project.github_frontend) {
+            linksHtml.push(`<a href="${escapeHtml(project.github_frontend)}" target="_blank" rel="noopener noreferrer" class="btn-link"><i class="fab fa-github"></i> Frontend</a>`);
+        }
+        if (project.github_backend) {
+            linksHtml.push(`<a href="${escapeHtml(project.github_backend)}" target="_blank" rel="noopener noreferrer" class="btn-link"><i class="fab fa-github"></i> Backend</a>`);
+        }
+        if (project.live_demo) {
+            linksHtml.push(`<a href="${escapeHtml(project.live_demo)}" target="_blank" rel="noopener noreferrer" class="btn-link live"><i class="fas fa-external-link-alt"></i> Live Demo</a>`);
+        }
+        if (project.link && !project.github_frontend && !project.github_backend) {
+            linksHtml.push(`<a href="${escapeHtml(project.link)}" target="_blank" rel="noopener noreferrer" class="btn-link"><i class="fab fa-github"></i> View Project</a>`);
+        }
+        galleryProjectLinks.innerHTML = linksHtml.join('');
+
+        // Thumbnails
+        const multiple = activeGalleryScreens.length > 1;
+        galleryPrevBtn.classList.toggle('hidden', !multiple);
+        galleryNextBtn.classList.toggle('hidden', !multiple);
+        if (lightboxPrevBtn) lightboxPrevBtn.classList.toggle('hidden', !multiple);
+        if (lightboxNextBtn) lightboxNextBtn.classList.toggle('hidden', !multiple);
+
+        if (multiple) {
+            galleryThumbs.classList.remove('hidden');
+            galleryThumbs.innerHTML = activeGalleryScreens.map((screen, idx) => {
+                const isActive = idx === activeGalleryIndex ? 'active' : '';
+                if (screen.type === 'video') {
+                    const provider = screen.videoMeta?.provider || 'Video';
+                    return `
+                        <button type="button" class="gallery-thumb-item is-video ${isActive}" data-index="${idx}" title="${escapeHtml(screen.caption || 'Video Demo')}">
+                            <i class="fas fa-play-circle"></i>
+                            <span>${escapeHtml(provider)}</span>
+                        </button>
+                    `;
+                }
+                return `
+                    <button type="button" class="gallery-thumb-item ${isActive}" data-index="${idx}" title="${escapeHtml(screen.caption || `Screen ${idx + 1}`)}">
+                        <img src="${escapeHtml(screen.src)}" alt="${escapeHtml(screen.caption || `Screen ${idx + 1}`)}" loading="lazy" />
+                    </button>
+                `;
+            }).join('');
+
+            galleryThumbs.querySelectorAll('.gallery-thumb-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.dataset.index, 10);
+                    showGalleryScreen(idx);
+                });
+            });
+        } else {
+            galleryThumbs.classList.add('hidden');
+            galleryThumbs.innerHTML = '';
+        }
+
+        showGalleryScreen(activeGalleryIndex, true);
+        galleryModal.classList.add('active');
+        galleryModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function showGalleryScreen(index, instant = false) {
+        if (!activeGalleryScreens.length) return;
+        const total = activeGalleryScreens.length;
+        activeGalleryIndex = ((index % total) + total) % total;
+        const current = activeGalleryScreens[activeGalleryIndex];
+
+        galleryCounter.textContent = `${activeGalleryIndex + 1} / ${total}`;
+
+        const applyScreen = () => {
+            if (current.type === 'video') {
+                closeLightbox();
+                galleryMainImage.classList.add('hidden');
+                galleryMainImage.classList.remove('switching');
+                if (galleryZoomBtn) galleryZoomBtn.classList.add('hidden');
+
+                stopActiveVideo();
+                if (galleryVideoWrap) galleryVideoWrap.classList.remove('hidden');
+
+                const meta = current.videoMeta || parseVideoSource(current.src) || {
+                    kind: 'iframe',
+                    embedUrl: current.src,
+                    externalUrl: current.src,
+                    provider: 'Video'
+                };
+
+                if (meta.kind === 'direct' && galleryVideoPlayer) {
+                    galleryVideoPlayer.src = meta.embedUrl;
+                    galleryVideoPlayer.classList.remove('hidden');
+                } else if (galleryVideoIframe) {
+                    galleryVideoIframe.src = meta.embedUrl;
+                    galleryVideoIframe.classList.remove('hidden');
+                }
+
+                if (galleryVideoExternal && meta.externalUrl) {
+                    galleryVideoExternal.href = meta.externalUrl;
+                    galleryVideoExternal.classList.remove('hidden');
+                }
+
+                galleryCaption.textContent = current.caption || `${meta.provider} Screen Recording`;
+            } else {
+                stopActiveVideo();
+                galleryMainImage.classList.remove('hidden');
+                if (galleryZoomBtn) galleryZoomBtn.classList.remove('hidden');
+
+                galleryMainImage.src = current.src;
+                galleryMainImage.alt = current.caption || `${activeGalleryProject.title} - Screen ${activeGalleryIndex + 1}`;
+                galleryCaption.textContent = current.caption || '';
+                galleryMainImage.classList.remove('switching');
+
+                if (galleryLightbox && galleryLightbox.classList.contains('active')) {
+                    lightboxImage.src = current.src;
+                    lightboxImage.alt = galleryMainImage.alt;
+                    lightboxCaption.textContent = current.caption || `${activeGalleryIndex + 1} / ${total}`;
+                }
+            }
+        };
+
+        if (instant || current.type === 'video') {
+            applyScreen();
+        } else {
+            galleryMainImage.classList.add('switching');
+            setTimeout(applyScreen, 130);
+        }
+
+        // Update active thumbnail
+        galleryThumbs.querySelectorAll('.gallery-thumb-item').forEach((thumb, idx) => {
+            const isActive = idx === activeGalleryIndex;
+            thumb.classList.toggle('active', isActive);
+            if (isActive) {
+                thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        });
+    }
+
+    function stepGallery(delta) {
+        if (activeGalleryScreens.length <= 1) return;
+        showGalleryScreen(activeGalleryIndex + delta);
+    }
+
+    function openLightbox() {
+        if (!galleryLightbox || !activeGalleryScreens.length) return;
+        const current = activeGalleryScreens[activeGalleryIndex];
+        if (!current || current.type === 'video') return;
+        lightboxImage.src = current.src;
+        lightboxImage.alt = current.caption || activeGalleryProject.title;
+        lightboxCaption.textContent = current.caption || `${activeGalleryIndex + 1} / ${activeGalleryScreens.length}`;
+        galleryLightbox.classList.add('active');
+        galleryLightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+        if (!galleryLightbox) return;
+        galleryLightbox.classList.remove('active');
+        galleryLightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    function closeGalleryModal() {
+        stopActiveVideo();
+        closeLightbox();
+        if (!galleryModal) return;
+        galleryModal.classList.remove('active');
+        galleryModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
     }
 
     // ----- FILTER BUTTONS WITH ANIMATION -----
