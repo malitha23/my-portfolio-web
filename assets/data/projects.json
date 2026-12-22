@@ -179,24 +179,52 @@
     },
     {
         "id": 4,
-        "category": "mobile",
-        "title": "Garbage Cleaning System",
-        "desc": "Flutter, PHP, Laravel, MySQL, Arduino, MQTT — IoT-enabled waste management.",
-        "tag": "Mobile App",
-        "image": "assets/img/work/work1-2.png",
-        "link": "https://github.com/malitha23/Garbage-cleaning-system.git",
-        "technologies": [
-            "Frontend: Flutter, Dart",
-            "Backend: PHP, Laravel",
-            "Database: MySQL",
-            "IoT Integration: Arduino, MQTT"
-        ],
-        "github_frontend": "https://github.com/malitha23/Garbage-cleaning-system.git",
-        "github_backend": "https://github.com/malitha23/Garbage-cleaning-system-backend.git",
-        "live_demo": "",
-        "gallery": [],
+        "category": "webapp",
+        "title": "MCQHub.online — Timed Exam & Speed Training Platform",
+        "desc": "Sri Lanka's real-time timed MCQ exam & speed training platform for Grade 5 Scholarship, O/L, and A/L students. Features per-question countdown timers, Google Gemini AI past-paper question extraction & Sinhala/English explanations, WhatsApp OTP login & automated parent result alerts (Baileys), detailed analytics, and a zero-downtime 2-instance Docker + Nginx load-balanced cluster with GitHub Actions CI/CD.",
+        "tag": "Web App, AI, Next.js",
+        "image": "assets/img/work/mcqhub-online.png",
+        "link": "https://mcqhub.online",
+        "technologies": [],
+        "github_frontend": "https://github.com/malitha23/mcqhub-platform.git",
+        "github_backend": "https://github.com/malitha23/mcqhub-platform.git",
+        "live_demo": "https://mcqhub.online",
         "demo_video": "",
-        "demo_video_caption": ""
+        "demo_video_caption": "",
+        "gallery": [
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130137-20261222083648-08182a.png",
+                "caption": "Screenshot 2026 12 22 130137"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130147-20261222083648-13f455.png",
+                "caption": "Screenshot 2026 12 22 130147"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130208-20261222083648-c7d987.png",
+                "caption": "Screenshot 2026 12 22 130208"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130231-20261222083648-d6ec93.png",
+                "caption": "Screenshot 2026 12 22 130231"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130411-20261222083648-3ffac9.png",
+                "caption": "Screenshot 2026 12 22 130411"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130429-20261222083648-2c9a9d.png",
+                "caption": "Screenshot 2026 12 22 130429"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130442-20261222083648-3d34cf.png",
+                "caption": "Screenshot 2026 12 22 130442"
+            },
+            {
+                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130451-20261222083648-3efa13.png",
+                "caption": "Screenshot 2026 12 22 130451"
+            }
+        ]
     },
     {
         "id": 5,
@@ -493,5 +521,26 @@
                 "caption": "Screenshot 2026 12 22 130451"
             }
         ]
+    },
+    {
+        "id": 17,
+        "category": "mobile",
+        "title": "Garbage Cleaning System",
+        "desc": "Flutter, PHP, Laravel, MySQL, Arduino, MQTT — IoT-enabled waste management.",
+        "tag": "Mobile App",
+        "image": "assets/img/work/work1-2.png",
+        "link": "https://github.com/malitha23/Garbage-cleaning-system.git",
+        "technologies": [
+            "Frontend: Flutter, Dart",
+            "Backend: PHP, Laravel",
+            "Database: MySQL",
+            "IoT Integration: Arduino, MQTT"
+        ],
+        "github_frontend": "https://github.com/malitha23/Garbage-cleaning-system.git",
+        "github_backend": "https://github.com/malitha23/Garbage-cleaning-system-backend.git",
+        "live_demo": "",
+        "gallery": [],
+        "demo_video": "",
+        "demo_video_caption": ""
     }
 ]
