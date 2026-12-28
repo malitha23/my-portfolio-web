@@ -76,7 +76,15 @@
         "tag": "Flutter, Enterprise CRM, Mobile App",
         "image": "assets/img/work/sk-crm.png",
         "link": "https://bitbucket.org/sk_mob_apps/crm_new_flutter_app/src/malith-updates/",
-        "technologies": [],
+        "technologies": [
+            "Flutter",
+            "Dart",
+            "Oracle NetSuite ERP",
+            "SQLite",
+            "Google Maps",
+            "ML Kit OCR",
+            "Firebase FCM"
+        ],
         "github_frontend": "",
         "github_backend": "",
         "live_demo": "",
@@ -158,7 +166,13 @@
         "tag": "Web App, AI PWA",
         "image": "assets/img/work/hela-dahara-ai-invoice.png",
         "link": "https://s.tourglobalhub.com",
-        "technologies": [],
+        "technologies": [
+            "HTML, CSS, JavaScript",
+            "PWA",
+            "Google Gemini AI",
+            "PHP Proxy",
+            "CSRF & .htaccess Security"
+        ],
         "github_frontend": "https://github.com/malitha23/bill-generator.git",
         "github_backend": "",
         "live_demo": "https://s.tourglobalhub.com",
@@ -185,7 +199,17 @@
         "tag": "Web App, AI, Next.js",
         "image": "assets/img/work/mcqhub-online.png",
         "link": "https://mcqhub.online",
-        "technologies": [],
+        "technologies": [
+            "Next.js 16",
+            "React 19",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "MySQL 8.0",
+            "Google Gemini AI",
+            "WhatsApp (Baileys)",
+            "Docker & Nginx HA",
+            "GitHub Actions CI/CD"
+        ],
         "github_frontend": "https://github.com/malitha23/mcqhub-platform.git",
         "github_backend": "https://github.com/malitha23/mcqhub-platform.git",
         "live_demo": "https://mcqhub.online",
@@ -230,15 +254,14 @@
         "id": 5,
         "category": "webapp",
         "title": "Collection App",
-        "desc": "Angular, Laravel, MySQL, Arduino, MQTT — full-stack collection management.",
+        "desc": "Angular, Laravel, MySQL — full-stack collection management.",
         "tag": "Web App",
         "image": "assets/img/work/work1-3.png",
         "link": "https://github.com/malitha23/CollectionApp.git",
         "technologies": [
             "Frontend: Angular, TypeScript",
             "Backend: PHP, Laravel",
-            "Database: MySQL",
-            "IoT Integration: Arduino, MQTT"
+            "Database: MySQL"
         ],
         "github_frontend": "https://github.com/malitha23/CollectionApp.git",
         "github_backend": "https://github.com/malitha23/collectionappbackend.git",
@@ -472,55 +495,6 @@
         "gallery": [],
         "demo_video": "",
         "demo_video_caption": ""
-    },
-    {
-        "id": 17,
-        "category": "webapp",
-        "title": "MCQHub.online — Timed Exam & Speed Training Platform",
-        "desc": "Sri Lanka's real-time timed MCQ exam & speed training platform for Grade 5 Scholarship, O/L, and A/L students. Features per-question countdown timers, Google Gemini AI past-paper question extraction & Sinhala/English explanations, WhatsApp OTP login & automated parent result alerts (Baileys), detailed analytics, and a zero-downtime 2-instance Docker + Nginx load-balanced cluster with GitHub Actions CI/CD.",
-        "tag": "Web App, AI, Next.js",
-        "image": "assets/img/work/mcqhub-online.png",
-        "link": "https://mcqhub.online",
-        "technologies": [],
-        "github_frontend": "https://github.com/malitha23/mcqhub-platform.git",
-        "github_backend": "https://github.com/malitha23/mcqhub-platform.git",
-        "live_demo": "https://mcqhub.online",
-        "demo_video": "",
-        "demo_video_caption": "",
-        "gallery": [
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130137-20261222083648-08182a.png",
-                "caption": "Screenshot 2026 12 22 130137"
-            },
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130147-20261222083648-13f455.png",
-                "caption": "Screenshot 2026 12 22 130147"
-            },
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130208-20261222083648-c7d987.png",
-                "caption": "Screenshot 2026 12 22 130208"
-            },
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130231-20261222083648-d6ec93.png",
-                "caption": "Screenshot 2026 12 22 130231"
-            },
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130411-20261222083648-3ffac9.png",
-                "caption": "Screenshot 2026 12 22 130411"
-            },
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130429-20261222083648-2c9a9d.png",
-                "caption": "Screenshot 2026 12 22 130429"
-            },
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130442-20261222083648-3d34cf.png",
-                "caption": "Screenshot 2026 12 22 130442"
-            },
-            {
-                "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130451-20261222083648-3efa13.png",
-                "caption": "Screenshot 2026 12 22 130451"
-            }
-        ]
     },
     {
         "id": 17,
