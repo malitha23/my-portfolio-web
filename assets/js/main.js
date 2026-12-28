@@ -326,7 +326,7 @@
                         <div class="thumb-badges">
                             ${videoCount > 0 ? `
                                 <span class="video-count-badge">
-                                    <i class="fas fa-play"></i> Video
+                                    <i class="fas fa-play"></i> ${videoCount > 1 ? `${videoCount} Videos` : 'Video'}
                                 </span>
                             ` : ''}
                             ${screenCount > 0 ? `
@@ -368,7 +368,7 @@
                         </button>
                         ${firstVideoIndex !== -1 ? `
                             <button type="button" class="video-open-btn" data-id="${p.id}" data-video-index="${firstVideoIndex}">
-                                <i class="fas fa-play-circle"></i> Watch Video
+                                <i class="fas fa-play-circle"></i> ${videoCount > 1 ? `Videos (${videoCount})` : 'Watch Video'}
                             </button>
                         ` : ''}
                         <button type="button" class="review-btn" data-id="${p.id}" data-title="${escapeHtml(p.title)}">

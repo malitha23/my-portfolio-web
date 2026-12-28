@@ -1,5 +1,111 @@
 [
     {
+        "id": 18,
+        "category": "webapp",
+        "title": "DreemFolio — AI Resume Builder, ATS Studio & Career OS",
+        "desc": "AI-powered Career OS & ATS Resume SaaS platform built with Python FastAPI, Google Gemini AI, and ReportLab. Tailors resumes to any job description in under 10 seconds with live ATS match scoring, single-column ATS & visual PDF generation, executive cover letters, AI Career Copilot, mock interview prep, PayHere/LKR subscription billing, and live cryptographically verified developer web portfolios.",
+        "tag": "Web App, AI SaaS, FastAPI",
+        "image": "assets/img/work/dreemfolio.jpg",
+        "link": "https://dreemfolio.com",
+        "technologies": [
+            "Python & FastAPI",
+            "Google Gemini AI",
+            "Tailwind CSS & Alpine.js",
+            "ReportLab ATS PDF",
+            "MySQL & SQLAlchemy",
+            "JWT & HMAC Auth",
+            "PayHere Billing",
+            "Docker"
+        ],
+        "github_frontend": "https://github.com/malitha23/saas-cv-app.git",
+        "github_backend": "",
+        "live_demo": "https://dreemfolio.com",
+        "demo_video": "https://youtu.be/z1SQa7D1YPs",
+        "demo_video_caption": "",
+        "gallery": [
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-18/01-dreemfolio-landing.jpg",
+                "caption": "DreemFolio 2.0 — AI Resume Builder & ATS Tailor Landing"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-18/02-ats-studio-live-editor.jpg",
+                "caption": "ATS Match Studio, Live Resume Editor & High-DPI PDF Preview"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-18/03-live-web-portfolio-builder.jpg",
+                "caption": "Live Web Portfolio Builder — 8 Themes & HMAC Verification"
+            }
+        ]
+    },
+    {
+        "id": 20,
+        "category": "webapp",
+        "title": "WhatsApp Business AI Bot & Order Management Platform",
+        "desc": "Multi-tenant WhatsApp Business automation & e-commerce platform built with React, TypeScript, NestJS 11, TypeORM, MySQL, Redis, Socket.IO, and Baileys. Features instant QR code WhatsApp pairing, trilingual chat automation (English, Sinhala & Tamil) with a zero-cost Default Menu Engine and Google Gemini AI Mode, product catalog & inventory management, full order lifecycle tracking (COD, Card & Bank Deposit receipt verification), analytics charts, and multi-role team management.",
+        "tag": "Web App, AI Bot, NestJS & React",
+        "image": "assets/img/work/whatsapp-business-bot.jpg",
+        "link": "https://github.com/malitha23/bussines-whatsapp-bot.git",
+        "technologies": [
+            "React & TypeScript (Vite)",
+            "NestJS 11 & TypeORM",
+            "WhatsApp (Baileys) & Socket.IO",
+            "Google Gemini AI",
+            "MySQL & Redis",
+            "Tailwind CSS & Chart.js",
+            "JWT Auth & Swagger API"
+        ],
+        "github_frontend": "",
+        "github_backend": "https://github.com/malitha23/bussines-whatsapp-bot.git",
+        "live_demo": "",
+        "demo_video": "https://drive.google.com/file/d/1uwM9VeHfPvENez9vltmq7e_0loDK1ODy/view?usp=sharing",
+        "demo_video_caption": "Demo Video 1 — WhatsApp Bot Walkthrough",
+        "gallery": [
+            {
+                "type": "video",
+                "src": "https://drive.google.com/file/d/1EMr9hASA8gCkO_L4mON7Zz3Jy227N6Ki/view?usp=sharing",
+                "caption": "Demo Video 2 — Dashboard & Order Flow"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-20/01-whatsapp-business-landing.jpg",
+                "caption": "Multi-Role WhatsApp Business SaaS Landing Page"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-20/02-owner-dashboard-qr-pairing.jpg",
+                "caption": "Business Owner Dashboard & Live WhatsApp QR Connection"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-20/03-trilingual-chat-and-gemini-ai.jpg",
+                "caption": "Trilingual Chat Engine (EN/SI/TA) & Google Gemini AI Mode"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-20/04-order-management-and-payments.jpg",
+                "caption": "Order Management & Payment Methods Summary (COD, Card, Bank Deposit)"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-20/screenshot-2026-12-28-125045-20261228082419-ebde16.jpg",
+                "caption": "Screenshot 2026 12 28 125045"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-20/screenshot-2026-12-28-125054-20261228082419-c050d4.jpg",
+                "caption": "Screenshot 2026 12 28 125054"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-20/screenshot-2026-12-28-125101-20261228082419-b37d96.jpg",
+                "caption": "Screenshot 2026 12 28 125101"
+            }
+        ]
+    },
+    {
         "id": 1,
         "category": "mobile",
         "title": "CASHIVO - Personal Finance & Money Management App",
@@ -18,51 +124,42 @@
         "github_frontend": "https://github.com/malitha23/money-management-app.git",
         "github_backend": "",
         "live_demo": "https://www.figma.com/design/nx84GYhupZZSVhF8EpPwLm",
-        "demo_video": "https://drive.google.com/file/d/11CFPkaN8ng-oq62qvQh7lxOdZedrcqTE/view?usp=sharing",
+        "demo_video": "",
         "demo_video_caption": "",
         "gallery": [
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114350-20261222071616-4ddc2e.png",
                 "caption": "Screenshot 20261222 114350"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114401-20261222071616-7cdd3e.png",
                 "caption": "Screenshot 20261222 114401"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114419-20261222071616-946968.png",
                 "caption": "Screenshot 20261222 114419"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114435-20261222071616-0b8419.png",
                 "caption": "Screenshot 20261222 114435"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114445-20261222071616-74469e.png",
                 "caption": "Screenshot 20261222 114445"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114503-20261222071616-bb2450.png",
                 "caption": "Screenshot 20261222 114503"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114510-20261222071616-826e52.png",
                 "caption": "Screenshot 20261222 114510"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114524-20261222071616-3e544d.png",
                 "caption": "Screenshot 20261222 114524"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-14/screenshot-20261222-114534-20261222071616-9757a2.png",
                 "caption": "Screenshot 20261222 114534"
             }
@@ -88,71 +185,58 @@
         "github_frontend": "",
         "github_backend": "",
         "live_demo": "",
-        "demo_video": "https://drive.google.com/file/d/1Gqdt06-TKL9cmLSM0QDyeTp6d_Te9hHj/view?usp=sharing",
+        "demo_video": "",
         "demo_video_caption": "",
         "gallery": [
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121133-20261222075046-02390c.png",
                 "caption": "Screenshot 20261222 121133"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121143-20261222075046-805a8c.png",
                 "caption": "Screenshot 20261222 121143"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121159-20261222075046-eebb84.png",
                 "caption": "Screenshot 20261222 121159"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121210-20261222075046-47ffa2.png",
                 "caption": "Screenshot 20261222 121210"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121234-20261222075046-b4a437.png",
                 "caption": "Screenshot 20261222 121234"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121243-20261222075046-b85487.png",
                 "caption": "Screenshot 20261222 121243"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121347-20261222075046-ebb1fa.png",
                 "caption": "Screenshot 20261222 121347"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121355-20261222075046-c5bef9.png",
                 "caption": "Screenshot 20261222 121355"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121405-20261222075046-0fd50d.png",
                 "caption": "Screenshot 20261222 121405"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121414-20261222075046-6d23aa.png",
                 "caption": "Screenshot 20261222 121414"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121426-20261222075046-83d148.png",
                 "caption": "Screenshot 20261222 121426"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121438-20261222075046-eb7aa4.png",
                 "caption": "Screenshot 20261222 121438"
             },
             {
-                "type": "image",
                 "src": "assets/img/work/gallery/project-15/screenshot-20261222-121447-20261222075046-f4229c.png",
                 "caption": "Screenshot 20261222 121447"
             }
@@ -217,34 +301,42 @@
         "demo_video_caption": "",
         "gallery": [
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130137-20261222083648-08182a.png",
                 "caption": "Screenshot 2026 12 22 130137"
             },
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130147-20261222083648-13f455.png",
                 "caption": "Screenshot 2026 12 22 130147"
             },
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130208-20261222083648-c7d987.png",
                 "caption": "Screenshot 2026 12 22 130208"
             },
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130231-20261222083648-d6ec93.png",
                 "caption": "Screenshot 2026 12 22 130231"
             },
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130411-20261222083648-3ffac9.png",
                 "caption": "Screenshot 2026 12 22 130411"
             },
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130429-20261222083648-2c9a9d.png",
                 "caption": "Screenshot 2026 12 22 130429"
             },
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130442-20261222083648-3d34cf.png",
                 "caption": "Screenshot 2026 12 22 130442"
             },
             {
+                "type": "image",
                 "src": "assets/img/work/gallery/project-17/screenshot-2026-12-22-130451-20261222083648-3efa13.png",
                 "caption": "Screenshot 2026 12 22 130451"
             }
@@ -516,5 +608,44 @@
         "gallery": [],
         "demo_video": "",
         "demo_video_caption": ""
+    },
+    {
+        "id": 19,
+        "category": "webapp",
+        "title": "EventFlow — Event Management & Ticketing System",
+        "desc": "Full-stack Event Management & Ticket Booking platform built with ASP.NET Core MVC, C#, Entity Framework Core, and MySQL. Features role-based Customer, Organizer, and Admin portals, event & venue management, QR code e-ticket generation (QRCoder), promotions & loyalty points, payment tracking, reporting dashboards, and shareable/downloadable tickets.",
+        "tag": "Web App, .NET MVC, C#",
+        "image": "assets/img/work/eventflow-ems.jpg",
+        "link": "https://github.com/malitha23/EventManagementSystem.git",
+        "technologies": [
+            "ASP.NET Core MVC",
+            "C# (.NET)",
+            "Entity Framework Core",
+            "MySQL (Pomelo)",
+            "QRCoder E-Tickets",
+            "ASP.NET Identity Auth"
+        ],
+        "github_frontend": "https://github.com/malitha23/EventManagementSystem.git",
+        "github_backend": "",
+        "live_demo": "",
+        "demo_video": "",
+        "demo_video_caption": "",
+        "gallery": [
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-19/01-eventflow-hero.jpg",
+                "caption": "EventFlow — Welcome Hero & Landing Page"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-19/02-featured-events-booking.jpg",
+                "caption": "Featured Events & Instant Ticket Booking"
+            },
+            {
+                "type": "image",
+                "src": "assets/img/work/gallery/project-19/03-categories-and-upcoming-events.jpg",
+                "caption": "Browse by Category & Upcoming Events"
+            }
+        ]
     }
 ]
