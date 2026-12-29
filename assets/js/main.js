@@ -269,6 +269,7 @@
             const response = await fetch('assets/data/projects.json?v=' + Date.now(), { cache: 'no-store' });
             if (!response.ok) throw new Error('Failed to load projects');
             projects = await response.json();
+            updateFilterCounts();
             renderProjects('all');
             setupFilterButtons();
             setupGalleryModal();
@@ -721,6 +722,17 @@
         galleryModal.classList.remove('active');
         galleryModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+    }
+
+    // ----- UPDATE CATEGORY FILTER COUNTS -----
+    function updateFilterCounts() {
+        document.querySelectorAll('.filter-count[data-count-for]').forEach(badge => {
+            const cat = badge.dataset.countFor;
+            const count = cat === 'all'
+                ? projects.length
+                : projects.filter(p => p.category === cat).length;
+            badge.textContent = count;
+        });
     }
 
     // ----- FILTER BUTTONS WITH ANIMATION -----
